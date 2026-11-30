@@ -1,14 +1,40 @@
+
 const express = require('express');
 const router = express.Router();
+
 const gradoController = require('../controllers/gradoController');
 
-// GET: Obtiene todos los salones
-router.get('/', gradoController.obtenerGrados);
+const verificarToken = require('../middleware/authMiddleware');
+const permitirRoles = require('../middleware/roleMiddleware');
 
-// POST: Crea un nuevo salón en la base de datos
-router.post('/', gradoController.crearGrado);
+// Consultar secciones
+router.get(
+  '/',
+  gradoController.obtenerGrados
+);
 
-// PUT: Asigna la vacante y aprueba al estudiante (LA RUTA QUE FALTABA)
-router.put('/asignar', gradoController.asignarVacante);
+// Crear sección
+router.post(
+  '/',
+  verificarToken,
+  permitirRoles('Administrador'),
+  gradoController.crearGrado
+);
+
+// Ruta antigua: responde HTTP 410
+router.put(
+  '/asignar',
+  verificarToken,
+  permitirRoles('Administrador', 'Secretaria'),
+  gradoController.asignarVacante
+);
+
+// Editar sección
+router.put(
+  '/:id',
+  verificarToken,
+  permitirRoles('Administrador'),
+  gradoController.actualizarGrado
+);
 
 module.exports = router;
