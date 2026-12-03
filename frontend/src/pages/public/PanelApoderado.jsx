@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FormularioMatricula } from './PortalPublico';
+import './PanelApoderado.css';
 import {
   GraduationCap,
   ClipboardList,
@@ -438,6 +439,7 @@ export default function PanelApoderado({
 
   return (
     <div
+      className="slga-panel"
       style={{
         minHeight: '100vh',
         background: '#f3f6fb',
@@ -448,6 +450,7 @@ export default function PanelApoderado({
       {/* CABECERA */}
 
       <header
+        className="slga-header"
         style={{
           background: '#0d1930',
           color: 'white',
@@ -460,6 +463,7 @@ export default function PanelApoderado({
         }}
       >
         <div
+          className="slga-brand"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -467,6 +471,7 @@ export default function PanelApoderado({
           }}
         >
           <div
+            className="slga-brand-icon"
             style={{
               width: 48,
               height: 48,
@@ -498,6 +503,7 @@ export default function PanelApoderado({
         </div>
 
         <button
+          className="slga-logout"
           onClick={cerrarSesion}
           style={{
             display: 'flex',
@@ -517,6 +523,7 @@ export default function PanelApoderado({
       </header>
 
       <main
+        className="slga-main"
         style={{
           maxWidth: 1150,
           margin: 'auto',
@@ -525,8 +532,9 @@ export default function PanelApoderado({
       >
         {/* PRESENTACIÓN */}
 
-        <div style={{ marginBottom: 26 }}>
+        <div className="slga-hero" style={{ marginBottom: 26 }}>
           <div
+            className="slga-overline"
             style={{
               color: '#b08043',
               textTransform: 'uppercase',
@@ -539,6 +547,7 @@ export default function PanelApoderado({
           </div>
 
           <h1
+            className="slga-hero-title"
             style={{
               fontSize: 'clamp(24px, 4vw, 34px)',
               margin: '10px 0'
@@ -547,7 +556,7 @@ export default function PanelApoderado({
             Bienvenido, {nombre}
           </h1>
 
-          <p style={{ color: '#64748b', margin: 0 }}>
+          <p className="slga-hero-description" style={{ color: '#64748b', margin: 0 }}>
             Gestiona y consulta tus solicitudes de matrícula.
           </p>
         </div>
@@ -555,6 +564,7 @@ export default function PanelApoderado({
         {/* RESUMEN */}
 
         <div
+          className="slga-stats"
           style={{
             display: 'grid',
             gridTemplateColumns:
@@ -585,6 +595,7 @@ export default function PanelApoderado({
           ].map((item) => (
             <div
               key={item.titulo}
+              className="slga-stat-card"
               style={{
                 ...tarjeta,
                 display: 'flex',
@@ -592,12 +603,13 @@ export default function PanelApoderado({
                 gap: 17
               }}
             >
-              <div style={{ color: item.color }}>
+              <div className="slga-stat-icon" style={{ color: item.color }}>
                 {item.icono}
               </div>
 
               <div>
                 <div
+                  className="slga-stat-value"
                   style={{
                     fontSize: 26,
                     fontWeight: 800
@@ -607,6 +619,7 @@ export default function PanelApoderado({
                 </div>
 
                 <div
+                  className="slga-stat-label"
                   style={{
                     fontSize: 13,
                     color: '#64748b'
@@ -660,6 +673,7 @@ export default function PanelApoderado({
         {/* NAVEGACIÓN */}
 
         <div
+          className="slga-tabs"
           style={{
             display: 'flex',
             flexWrap: 'wrap',
@@ -668,6 +682,8 @@ export default function PanelApoderado({
           }}
         >
           <button
+            className="slga-tab"
+            data-active={vista === 'solicitudes'}
             onClick={() => setVista('solicitudes')}
             style={{
               ...botonPrincipal,
@@ -689,6 +705,8 @@ export default function PanelApoderado({
           </button>
 
           <button
+            className="slga-tab"
+            data-active={vista === 'nueva'}
             onClick={() => {
               setVista('nueva');
               setError('');
@@ -713,6 +731,8 @@ export default function PanelApoderado({
           </button>
 
           <button
+            className="slga-tab"
+            data-active={vista === 'documentos'}
             type="button"
             onClick={() => abrirDocumentos()}
             style={{
@@ -730,7 +750,7 @@ export default function PanelApoderado({
         {/* SOLICITUDES */}
 
         {vista === 'solicitudes' && (
-          <section style={tarjeta}>
+          <section className="slga-surface slga-requests-section" style={tarjeta}>
             <div
               style={{
                 display: 'flex',
@@ -758,6 +778,7 @@ export default function PanelApoderado({
               </div>
 
               <button
+                className="slga-refresh"
                 onClick={cargarDatos}
                 disabled={cargando}
                 style={{
@@ -778,6 +799,7 @@ export default function PanelApoderado({
               <p>Consultando solicitudes...</p>
             ) : solicitudes.length === 0 ? (
               <div
+                className="slga-empty"
                 style={{
                   textAlign: 'center',
                   padding: '45px 15px',
@@ -798,6 +820,7 @@ export default function PanelApoderado({
                 </p>
 
                 <button
+                  className="slga-cta"
                   style={botonPrincipal}
                   onClick={() => setVista('nueva')}
                 >
@@ -818,6 +841,7 @@ export default function PanelApoderado({
 
                   return (
                     <article
+                      className="slga-request"
                       key={solicitud.id_solicitud || index}
                       style={{
                         border: '1px solid #e2e8f0',
@@ -873,6 +897,7 @@ export default function PanelApoderado({
                             ].map(([etiqueta, valor]) => (
                               <div
                                 key={etiqueta}
+                                className="slga-request-meta"
                                 style={{
                                   padding: '9px 12px',
                                   background: '#f1f5fb',
@@ -893,6 +918,7 @@ export default function PanelApoderado({
                         </div>
 
                         <span
+                          className="slga-state"
                           style={{
                             background: estado.fondo,
                             color: estado.color,
@@ -909,6 +935,7 @@ export default function PanelApoderado({
 
                       {['pendiente', 'en_revision', 'observada'].includes(solicitud.estado) && (
                         <button
+                          className="slga-action-secondary"
                           type="button"
                           onClick={() => abrirDocumentos(solicitud.id_alumno)}
                           style={{
@@ -947,7 +974,7 @@ export default function PanelApoderado({
         {/* DOCUMENTACIÓN DEL APODERADO */}
 
         {vista === 'documentos' && (
-          <section style={tarjeta}>
+          <section className="slga-surface slga-documents-section" style={tarjeta}>
             <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: 14, marginBottom: 20 }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#b08043', fontWeight: 800, fontSize: 12, textTransform: 'uppercase', letterSpacing: 1.3 }}>
@@ -959,6 +986,7 @@ export default function PanelApoderado({
                 </p>
               </div>
               <button
+                className="slga-refresh"
                 type="button"
                 onClick={cargarDocumentos}
                 disabled={cargandoDocumentos || subiendoDocumento}
@@ -968,7 +996,7 @@ export default function PanelApoderado({
               </button>
             </div>
 
-            <div style={{ background: '#f8f4ed', color: '#835923', border: '1px solid #ead8ba', borderRadius: 12, padding: 15, marginBottom: 20, fontSize: 13, lineHeight: 1.7 }}>
+            <div className="slga-notice" style={{ background: '#f8f4ed', color: '#835923', border: '1px solid #ead8ba', borderRadius: 12, padding: 15, marginBottom: 20, fontSize: 13, lineHeight: 1.7 }}>
               <strong>Importante:</strong> cargar un archivo no confirma la matrícula ni acredita automáticamente el parentesco.
               Secretaría revisará la identidad y los documentos conforme a los requisitos del colegio.
               Para las pruebas, utiliza documentos ficticios.
@@ -986,7 +1014,7 @@ export default function PanelApoderado({
             )}
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 18 }}>
-              <form onSubmit={subirDocumento} style={{ padding: 20, border: '1px solid #dbe4f0', borderRadius: 14, background: '#fcfdff' }}>
+              <form className="slga-upload-form" onSubmit={subirDocumento} style={{ padding: 20, border: '1px solid #dbe4f0', borderRadius: 14, background: '#fcfdff' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 17 }}>
                   <FileUp size={20} color="#1d4ed8" />
                   <h3 style={{ margin: 0, fontSize: 17 }}>Adjuntar documento</h3>
@@ -1053,7 +1081,7 @@ export default function PanelApoderado({
                 )}
               </form>
 
-              <div style={{ padding: 20, border: '1px solid #dbe4f0', borderRadius: 14, background: 'white' }}>
+              <div className="slga-documents-list" style={{ padding: 20, border: '1px solid #dbe4f0', borderRadius: 14, background: 'white' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 16 }}>
                   <FileText size={20} color="#1d4ed8" />
                   <h3 style={{ margin: 0, fontSize: 17 }}>Historial documental</h3>
@@ -1079,7 +1107,7 @@ export default function PanelApoderado({
                           ? { bg: '#ffedd5', text: '#9a3412' }
                           : { bg: '#fef3c7', text: '#92400e' };
                       return (
-                        <article key={doc.id_documento} style={{ border: '1px solid #e2e8f0', padding: 13, borderRadius: 11 }}>
+                        <article className="slga-document-item" key={doc.id_documento} style={{ border: '1px solid #e2e8f0', padding: 13, borderRadius: 11 }}>
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
                             <strong style={{ color: '#14233c', fontSize: 14 }}>{doc.tipo_documento}</strong>
                             <span style={{ padding: '5px 9px', background: color.bg, color: color.text, borderRadius: 20, fontSize: 11, fontWeight: 800 }}>
@@ -1096,6 +1124,7 @@ export default function PanelApoderado({
                           )}
                           {doc.tiene_archivo && (
                             <button
+                              className="slga-action-secondary"
                               type="button"
                               onClick={() => descargarArchivo(doc)}
                               disabled={descargandoDocumento === doc.id_documento}
@@ -1124,6 +1153,26 @@ export default function PanelApoderado({
           />
         )}
       </main>
+
+      {/* Cierre institucional: contenido exclusivamente visual, sin eventos ni lógica. */}
+      <footer className="slga-footer" aria-label="Pie de página institucional">
+        <div className="slga-footer-inner">
+          <div className="slga-footer-identity">
+            <span className="slga-footer-icon" aria-hidden="true">
+              <GraduationCap size={24} />
+            </span>
+            <div>
+              <strong>I.E. Emblemática San Luis Gonzaga de Ica</strong>
+              <small>Portal del apoderado · Sistema de Matrículas</small>
+            </div>
+          </div>
+          <p>La revisión y aprobación de solicitudes corresponde al personal autorizado de la institución.</p>
+        </div>
+        <div className="slga-footer-bottom">
+          <span>San Luis Gonzaga de Ica · Educación secundaria</span>
+          <span>Gestión y seguimiento de matrículas</span>
+        </div>
+      </footer>
     </div>
   );
 }

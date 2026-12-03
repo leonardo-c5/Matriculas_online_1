@@ -1,5 +1,5 @@
-
 import { useState } from 'react';
+import './AccesoInstitucional.css';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -139,6 +139,7 @@ export default function RecuperarAcceso({
 
   return (
     <main
+      className="slg-access slg-access-recover"
       style={{
         minHeight: '100vh',
         background: '#f2f5fa',
@@ -147,12 +148,14 @@ export default function RecuperarAcceso({
       }}
     >
       <div
+        className="slg-access-wrap"
         style={{
           maxWidth: 480,
           margin: '0 auto'
         }}
       >
         <Link
+          className="slg-access-back"
           to="/login"
           style={{
             display: 'inline-flex',
@@ -169,6 +172,7 @@ export default function RecuperarAcceso({
         </Link>
 
         <section
+          className="slg-access-card"
           style={{
             background: '#fff',
             borderRadius: 18,
@@ -178,6 +182,7 @@ export default function RecuperarAcceso({
           }}
         >
           <header
+            className="slg-access-card-header"
             style={{
               padding: '30px',
               background:
@@ -216,7 +221,7 @@ export default function RecuperarAcceso({
             </p>
           </header>
 
-          <div style={{ padding: 30 }}>
+          <div className="slg-access-form-body" style={{ padding: 30 }}>
             {mensaje ? (
               <>
                 <div
@@ -237,6 +242,7 @@ export default function RecuperarAcceso({
                 </div>
 
                 <Link
+                  className="slg-access-link"
                   to="/login"
                   style={{
                     display: 'inline-block',
@@ -395,6 +401,7 @@ export default function RecuperarAcceso({
                 )}
 
                 <button
+                  className="slg-access-submit"
                   type="submit"
                   disabled={
                     cargando ||

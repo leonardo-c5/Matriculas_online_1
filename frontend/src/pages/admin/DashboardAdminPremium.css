@@ -725,3 +725,229 @@
 .slg-guardians-linked strong{font-size:14px;color:#152c4a}
 .slg-guardians-linked span{font-size:12px;color:#60768f}
 @media(max-width:900px){.slg-guardians .slg-students-table{min-width:920px}}
+
+
+/* ========================================================================
+   SLG | TEMA AZUL MARINO + TURQUESA — DISEÑO INSTITUCIONAL
+   Solo presentación: todas las funciones, roles y endpoints permanecen intactos.
+   La ilustración /colegio-hero-slg.webp es decorativa, obtenida de la maqueta.
+   ======================================================================== */
+.admin-premium {
+  --admin-navy: #051f3d;
+  --admin-ink: #102844;
+  --admin-muted: #637c94;
+  --admin-blue: #00cbd0;
+  --admin-gold: #08d5d1;
+  --admin-border: #deebf4;
+  background: #f3f8fc !important;
+  color: #132d48;
+}
+.admin-premium .admin-workspace { background: #f3f8fc !important; }
+.admin-premium .admin-sidebar {
+  background: linear-gradient(177deg, #061932 0%, #062448 65%, #06365f 100%) !important;
+  box-shadow: 7px 0 28px rgba(3,21,46,.11);
+  overflow:hidden;
+}
+.admin-premium .admin-sidebar::after {
+  content:""; pointer-events:none; position:absolute; left:0; right:0; bottom:0;
+  height:185px; opacity:.12;
+  background:linear-gradient(to bottom,transparent,rgba(1,33,63,.1)),
+    url('/colegio-hero-slg.webp') center 46% / cover no-repeat;
+  filter:grayscale(100%);
+}
+.admin-premium .admin-brand { padding: 23px 20px !important; min-height:100px; }
+.admin-premium .admin-brand-icon {
+  color:#05e5e0; background:linear-gradient(140deg,rgba(1,196,206,.25),rgba(3,86,128,.4));
+  border:1px solid rgba(33,226,226,.4); border-radius:12px;
+}
+.admin-premium .admin-brand-name h3 { color:#f9fdff; font-size:14px; }
+.admin-premium .admin-brand-name p { color:#a3c9db; }
+.admin-premium .admin-nav-label {color:#9eb8d5;letter-spacing:1.15px;}
+.admin-premium .admin-nav-item { color:#d4e5f4; min-height:43px; font-size:13px; border-radius:10px; }
+.admin-premium .admin-nav-item:hover { background:rgba(0,207,214,.13);color:#fff; }
+.admin-premium .admin-nav-item.is-active {
+  background:linear-gradient(102deg,#09e3dc 0%,#03c6d4 100%) !important;
+  color:#062943 !important;
+  border-color:rgba(74,243,235,.8);
+  box-shadow:0 9px 25px rgba(0,209,215,.17);
+}
+.admin-premium .admin-nav-item.is-active svg {color:#082944;}
+.admin-premium .admin-nav-item:focus-visible {outline-color:#29e7e1;}
+.admin-premium .admin-header {
+  background:#fff !important; border-bottom:1px solid #e0edf5 !important;
+  min-height:76px;height:76px !important;gap:22px;padding:0 29px !important;
+}
+.admin-premium .admin-header-title { display:flex;flex-direction:column;gap:3px;flex-shrink:0; }
+.admin-premium .admin-header-title strong {font-size:20px;letter-spacing:-.65px;color:#092d4f;font-weight:850;}
+.admin-premium .admin-header-title small {font-size:11px;color:#718aa1;font-weight:700;}
+.admin-premium .admin-search {margin-left:auto;max-width:370px;width:min(370px,34%);height:42px;background:#f5f8fc !important;border-radius:22px !important;border-color:#dde9f4;}
+.admin-premium .admin-search:focus-within {border-color:#2bbec7;box-shadow:0 0 0 3px rgba(4,189,195,.14);}
+.admin-premium .admin-online > span {background:#00bfc2;box-shadow:0 0 0 4px #e0fafa;}
+.admin-premium .admin-avatar {border-radius:50%;background:#dffafa;color:#057b8d;border-color:#bceef1;}
+.admin-premium .admin-content {padding:25px 28px 50px !important;}
+.admin-premium .admin-hero {
+  min-height:230px;margin-bottom:25px;padding:33px 38px;
+  background:linear-gradient(110deg,#041933 6%,#063568 65%,#047e99 120%) !important;
+  border-radius:17px;box-shadow:0 16px 31px rgba(8,50,88,.11);
+}
+/* Banner de inicio: misma composicion visual de la landing institucional.
+   Solo presentacion: imagen completa, fundido azul y franja turquesa diagonal. */
+.admin-premium .admin-hero::before {
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  bottom:0;
+  left:auto;
+  width:56%;
+  height:100%;
+  border:0;
+  border-radius:0;
+  pointer-events:none;
+  z-index:0;
+  background:
+    linear-gradient(90deg,rgba(4,37,80,.76) 0%,rgba(4,69,121,.26) 24%,transparent 50%),
+    url('/colegio-ilustrativo-slg.webp') right center / cover no-repeat;
+  background-size:100% 100%,cover;
+  background-position:center,right center;
+  background-repeat:no-repeat;
+  opacity:1;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.12) 10%,rgba(0,0,0,.65) 24%,#000 41%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.12) 10%,rgba(0,0,0,.65) 24%,#000 41%);
+}
+/* Banda inclinada turquesa desactivada. Se conserva el resto del diseño. */
+.admin-premium .admin-hero::after {
+  content:none;
+  position:absolute;
+  top:-50%;
+  left:46%;
+  right:auto;
+  bottom:auto;
+  width:16%;
+  height:165%;
+  border:0;
+  border-right:38px solid rgba(0,221,231,.90);
+  border-radius:0;
+  background:linear-gradient(100deg,rgba(8,116,189,.39),rgba(19,188,235,.13));
+  transform:skewX(-29deg);
+  box-shadow:-30px 0 0 rgba(0,103,169,.42);
+  filter:none;
+  clip-path:none;
+  opacity:1;
+  pointer-events:none;
+  z-index:1;
+}
+.admin-premium .admin-hero-copy {position:relative;z-index:2;max-width:59%;}
+.admin-premium .admin-hero-kicker {color:#29eee9;font-size:11px;letter-spacing:.7px;}
+.admin-premium .admin-hero h1 {font-size:clamp(25px,2.5vw,34px);color:white;max-width:650px;}
+.admin-premium .admin-hero p {color:#d0e5f4;max-width:600px;}
+.admin-premium .admin-hero-emblem {display:none;}
+.admin-premium .admin-hero-actions button {
+  background:linear-gradient(105deg,#0be8df,#00cdd6) !important;
+  color:#062b42 !important;border:1px solid #27eee7 !important;
+  box-shadow:0 8px 20px rgba(0,212,209,.16);border-radius:9px;
+}
+.admin-premium .admin-hero-actions button:hover {background:#44f4ec !important;}
+.admin-premium .admin-hero-actions button.secondary {
+  background:rgba(2,28,56,.36) !important;
+  border:1px solid rgba(236,248,255,.7) !important;color:white !important;box-shadow:none;
+}
+.admin-premium .admin-hero-actions button.secondary:hover {background:rgba(255,255,255,.18) !important;}
+.admin-premium .admin-section-heading {margin-bottom:15px;}
+.admin-premium .admin-section-heading span {color:#009fa9;}
+.admin-premium .admin-section-heading h2 {color:#0a2a48;}
+.admin-premium .admin-metrics {gap:13px !important;margin-bottom:16px !important;}
+.admin-premium .admin-metrics > div {
+  min-height:100px;padding:18px !important;background:#fff !important;
+  border:1px solid #e0edf5 !important;box-shadow:0 6px 21px rgba(16,62,91,.035);
+  border-radius:15px !important;
+}
+.admin-premium .admin-metrics > div > div:first-child {width:45px;height:45px;flex-basis:45px;border-radius:14px !important;}
+.admin-premium .admin-metrics > div h2 {font-size:30px !important;color:#072a47 !important;}
+.admin-premium .admin-charts {gap:16px !important;}
+.admin-premium .admin-chart-card {padding:22px 24px !important;border:1px solid #e0edf5 !important;border-radius:16px !important;}
+.admin-premium .admin-chart-card h3 {color:#092a49;font-size:17px !important;}
+.admin-premium .slg-insights-item {background:#f6fafe;border-color:#e6f0f7;border-radius:8px;}
+.admin-premium .slg-insights-center strong {color:#0a2c4f;}
+.admin-premium .admin-content table th {background:#f3f8fc;color:#506e86 !important;}
+.admin-premium .admin-content table tbody tr:hover {background:#f5fbff;}
+.admin-premium .admin-content button:focus-visible {outline-color:#00bccb;}
+
+/* Panel principal: tabla real de solicitudes recibidas */
+.admin-premium .admin-recent { margin-top:16px;padding:0;overflow:hidden;background:#fff;border:1px solid #e0edf5;border-radius:17px;box-shadow:0 7px 28px rgba(9,41,79,.045); }
+.admin-premium .admin-recent-head {display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:21px 24px 16px;}
+.admin-premium .admin-recent-heading {display:flex;align-items:center;gap:13px;min-width:0;}
+.admin-premium .admin-recent-icon {width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:12px;background:#dcf8fa;color:#008e9a;}
+.admin-premium .admin-recent-heading h3 {font-size:19px;font-weight:850;color:#092b4d;letter-spacing:-.4px;margin:0 0 5px;}
+.admin-premium .admin-recent-heading p {font-size:12px;color:#7b91a7;margin:0;}
+.admin-premium .admin-recent-all {display:inline-flex;gap:8px;align-items:center;cursor:pointer;border:1px solid #d5e4ef;background:#f8fbfd;color:#103f64;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:800;white-space:nowrap;}
+.admin-premium .admin-recent-all:hover {background:#e9f8fa;}
+.admin-premium .admin-recent-scroll {padding:0 17px 17px;overflow-x:auto;}
+.admin-premium .admin-recent-table {width:100%;min-width:990px;text-align:left;border-collapse:collapse !important;}
+.admin-premium .admin-recent-table th {padding:12px 13px !important;letter-spacing:.15px !important;text-transform:none !important;font-size:11px !important;}
+.admin-premium .admin-recent-table td {padding:13px !important;border-bottom:1px solid #edf3f8;font-size:12px !important;vertical-align:middle;}
+.admin-premium .admin-recent-number {color:#113959 !important;font-weight:850;}
+.admin-premium .admin-recent-student {display:flex;gap:10px;align-items:center;}
+.admin-premium .admin-recent-student strong {display:block;color:#102a46;font-size:12px;white-space:nowrap;}
+.admin-premium .admin-recent-student small {display:block;margin-top:3px;color:#718aa1;font-size:11px;}
+.admin-premium .admin-recent-avatar {display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;color:#0c80a6;background:#e1f7ff;border-radius:50%;}
+.admin-premium .admin-recent-type {border-radius:7px;white-space:nowrap;background:#e5f2ff;color:#215d9e;padding:6px 9px;font-size:11px;font-weight:700;}
+.admin-premium .admin-recent-state {display:inline-flex;border-radius:999px;padding:7px 10px;background:#eef4f7;color:#49677d;font-size:11px;font-weight:800;white-space:nowrap;}
+.admin-premium .admin-recent-state.is-aprobada {background:#d8f9e7;color:#08714b;}
+.admin-premium .admin-recent-state.is-pendiente,.admin-premium .admin-recent-state.is-en_revision {background:#fff0d5;color:#98620d;}
+.admin-premium .admin-recent-state.is-observada {background:#fff0df;color:#a35d16;}
+.admin-premium .admin-recent-state.is-rechazada {background:#ffe8eb;color:#ab2d3f;}
+.admin-premium .admin-recent-view {width:35px;height:35px;border:1px solid #d9e8f2;border-radius:9px;display:inline-grid;place-items:center;background:#f9fcfe;color:#096b8b;cursor:pointer;}
+.admin-premium .admin-recent-view:hover {background:#dcf7fa;}
+.admin-premium .admin-recent-table td.admin-recent-empty {padding:30px !important;color:#7890a7;text-align:center;}
+
+/* Unificación de encabezados e interfaces existentes: solo paleta, sin acciones. */
+.admin-premium .slg-mat-hero,
+.admin-premium .slg-aulas-hero,
+.admin-premium .slg-students-hero,
+.admin-premium .slg-docs-hero,
+.admin-premium .slg-periodos-hero,
+.admin-premium .slg-ops-hero,
+.admin-premium .gua-hero {
+  background:linear-gradient(115deg,#051b39 0%,#053e68 70%,#087d98 135%) !important;
+  border-color:#0b5273 !important;
+}
+.admin-premium .slg-mat-kicker,.admin-premium .slg-mat-kicker-dot,
+.admin-premium .slg-aulas-kicker,.admin-premium .slg-docs-overline,
+.admin-premium .gua-kicker {color:#2ceddf;}
+.admin-premium .slg-mat-kicker-dot {background:#0bdfd8;box-shadow:0 0 0 4px rgba(2,219,217,.14);}
+.admin-premium .slg-mat-btn-primary,.admin-premium .slg-aulas-cta,
+.admin-premium .slg-aulas-save,.admin-premium .slg-docs-review,
+.admin-premium .gua-btn.primary {background:#063b5e;color:white;border-color:#063b5e;}
+.admin-premium .slg-mat-tab.is-active {background:#06778c;border-color:#06778c;color:white;}
+.admin-premium .slg-mat-stat-icon.is-blue {background:#e2faff;color:#008fa9;}
+.admin-premium .slg-mat-stat-icon.is-indigo {background:#eaf3ff;color:#2779c5;}
+.admin-premium .slg-mat-hero-art,.admin-premium .slg-aulas-hero-badge,
+.admin-premium .slg-docs-hero-mark {border-color:rgba(26,228,220,.32);color:#47e8e2;}
+.admin-premium .slg-aulas-progress span:not(.is-warning):not(.is-full) {background:#09a69e;}
+.admin-premium .slg-report-hero {background:linear-gradient(115deg,#041b36 0%,#06466d 100%);border-color:#0d5a75;}
+
+@media (max-width:1250px) {
+  .admin-premium .admin-header-title {display:none;}
+  .admin-premium .admin-search {width:400px;max-width:48%;margin-left:0;}
+  .admin-premium .admin-hero-copy {max-width:66%;}
+  .admin-premium .admin-hero::before {width:60%;}
+  .admin-premium .admin-hero::after {left:46%;right:auto;}
+}
+@media (max-width:900px) {
+  .admin-premium .admin-sidebar::after {display:none;}
+  .admin-premium .admin-hero {min-height:195px;}
+  .admin-premium .admin-hero::before,.admin-premium .admin-hero::after {display:none;}
+  .admin-premium .admin-hero-copy {max-width:100%;}
+  .admin-premium .admin-recent-head {padding:19px;}
+}
+@media(max-width:520px) {
+  .admin-premium .admin-content {padding:16px 12px 38px !important;}
+  .admin-premium .admin-header {height:70px !important;min-height:70px;}
+  .admin-premium .admin-hero {padding:24px 18px;}
+  .admin-premium .admin-recent-heading h3 {font-size:16px;}
+  .admin-premium .admin-recent-scroll {padding:0 10px 10px;}
+}
+@media print {
+  .admin-premium .admin-recent {display:none !important;}
+}

@@ -1,0 +1,556 @@
+/* =============================================================
+   PANEL DEL APODERADO · IDENTIDAD VISUAL SAN LUIS GONZAGA
+   SOLO PRESENTACIÓN. Todas las reglas están limitadas a .slga-panel
+   y no modifican estados, eventos, llamadas API ni permisos.
+   ============================================================= */
+
+.slga-panel {
+  --slga-navy: #081a34;
+  --slga-navy-2: #07365b;
+  --slga-cyan: #0ad4d8;
+  --slga-blue: #096ca5;
+  --slga-ink: #0b2949;
+  --slga-muted: #657b94;
+  --slga-line: #dfe9f3;
+  background: radial-gradient(circle at 15% 18%, rgba(8, 161, 192, .075), transparent 33%), #eef5fa !important;
+  color: var(--slga-ink) !important;
+  font-family: Inter, 'Segoe UI', Arial, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.slga-panel *, .slga-panel *::before, .slga-panel *::after { box-sizing: border-box; }
+
+/* Cabecera: misma familia de azul oscuro que los paneles internos */
+.slga-panel .slga-header {
+  position: relative;
+  isolation: isolate;
+  min-height: 99px;
+  padding: 19px max(3.6%, 24px) !important;
+  background: linear-gradient(108deg, #07182f 4%, #092b49 60%, #064d70 100%) !important;
+  border-bottom: 1px solid rgba(100, 221, 235, .23);
+  box-shadow: 0 5px 22px rgba(8, 26, 52, .12);
+}
+.slga-panel .slga-header::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  right: 12%; top: 0; bottom: 0;
+  width: 30%;
+  background: linear-gradient(115deg, transparent 15%, rgba(5, 192, 218, .09) 20%, transparent 80%);
+  transform: skewX(-21deg);
+}
+.slga-panel .slga-brand { gap: 15px !important; }
+.slga-panel .slga-brand-icon {
+  width: 54px !important;
+  height: 54px !important;
+  border: 1px solid rgba(10, 212, 216, .62) !important;
+  border-radius: 14px !important;
+  color: var(--slga-cyan);
+  background: linear-gradient(145deg, rgba(20, 120, 148, .5), rgba(6, 36, 65, .9)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 6px 25px rgba(0, 0, 0, .13);
+}
+.slga-panel .slga-brand-icon svg { color: #18e0df !important; stroke: currentColor !important; }
+.slga-panel .slga-brand > div:last-child > div:first-child {
+  font-size: 18px !important;
+  letter-spacing: -.35px;
+}
+.slga-panel .slga-brand > div:last-child > div:nth-child(2) {
+  font-size: 12px !important;
+  color: #b4cede !important;
+}
+.slga-panel .slga-logout {
+  min-height: 43px;
+  background: rgba(255, 255, 255, .08) !important;
+  border: 1px solid rgba(193, 222, 240, .26) !important;
+  border-radius: 11px !important;
+  padding: 11px 16px !important;
+  font-weight: 650;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.slga-panel .slga-logout:hover {
+  background: rgba(255, 255, 255, .16) !important;
+  border-color: rgba(10, 212, 216, .62) !important;
+  transform: translateY(-1px);
+}
+
+/* Área principal */
+.slga-panel .slga-main {
+  width: min(100%, 1390px);
+  max-width: 1390px !important;
+  padding: 31px clamp(18px, 3vw, 46px) 74px !important;
+}
+.slga-panel .slga-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 208px;
+  margin-bottom: 23px !important;
+  padding: 34px clamp(23px, 4vw, 45px) 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid #0e456e;
+  border-radius: 22px;
+  background: linear-gradient(111deg, #061934 5%, #07365c 56%, #075b7c 100%);
+  box-shadow: 0 15px 33px rgba(16, 54, 87, .12);
+}
+.slga-panel .slga-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -3%; top: -124%;
+  width: 500px; height: 500px;
+  border: 1px solid rgba(71, 219, 232, .20);
+  border-radius: 50%;
+  box-shadow: 0 0 0 40px rgba(35, 160, 188, .055), 0 0 0 105px rgba(35, 160, 188, .04);
+}
+.slga-panel .slga-hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: 16%; top: -80px;
+  height: 350px; width: 140px;
+  transform: skewX(-28deg);
+  background: linear-gradient(100deg, transparent, rgba(8, 218, 223, .13), transparent);
+  border-left: 1px solid rgba(11, 210, 216, .2);
+}
+.slga-panel .slga-overline {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #34e9e6 !important;
+  font-size: 11px !important;
+  letter-spacing: 1.6px !important;
+  margin-bottom: 10px;
+}
+.slga-panel .slga-overline::before {
+  content: '';
+  height: 8px; width: 8px;
+  background: var(--slga-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(10, 212, 216, .15);
+}
+.slga-panel .slga-hero-title {
+  max-width: 790px;
+  margin: 8px 0 10px !important;
+  font-size: clamp(28px, 3.4vw, 42px) !important;
+  font-weight: 830;
+  line-height: 1.18;
+  color: white;
+  letter-spacing: -1.05px;
+  overflow-wrap: anywhere;
+}
+.slga-panel .slga-hero-description {
+  max-width: 700px;
+  color: #c4d9e9 !important;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Resumen estadístico */
+.slga-panel .slga-stats { gap: 17px !important; margin-bottom: 23px !important; }
+.slga-panel .slga-stats .slga-stat-card {
+  min-width: 0;
+  min-height: 123px;
+  gap: 16px !important;
+  padding: 23px 24px !important;
+  border: 1px solid #dae8f2 !important;
+  border-radius: 17px !important;
+  background: #fff !important;
+  box-shadow: 0 5px 19px rgba(19, 62, 100, .055) !important;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.slga-panel .slga-stats .slga-stat-card:hover {
+  border-color: #a7d9e4 !important;
+  box-shadow: 0 13px 25px rgba(17, 68, 95, .1) !important;
+  transform: translateY(-2px);
+}
+.slga-panel .slga-stat-icon {
+  width: 52px; height: 52px;
+  flex: 0 0 52px;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  background: #e8f6fa;
+  color: #008caa !important;
+}
+.slga-panel .slga-stat-card:nth-child(2) .slga-stat-icon { background: #fff5e8; color: #c17a14 !important; }
+.slga-panel .slga-stat-card:nth-child(3) .slga-stat-icon { background: #e7f8f1; color: #0e9569 !important; }
+.slga-panel .slga-stat-value {
+  color: #0b2b4d !important;
+  font-size: 30px !important;
+  font-weight: 850 !important;
+  line-height: 1;
+  margin: 0 0 8px;
+}
+.slga-panel .slga-stat-label {
+  color: #5d7288 !important;
+  font-size: 13px !important;
+  font-weight: 650;
+}
+
+/* Pestañas: conserva exactamente sus onClick originales */
+.slga-panel .slga-tabs {
+  align-items: center;
+  gap: 11px !important;
+  margin-bottom: 23px !important;
+}
+.slga-panel .slga-tab {
+  min-height: 47px;
+  padding: 12px 19px !important;
+  border: 1px solid #dbe7f0 !important;
+  border-radius: 11px !important;
+  font-size: 13px;
+  font-weight: 750 !important;
+  background: #e7eef5 !important;
+  color: #274864 !important;
+  box-shadow: none;
+  transition: background .17s ease, color .17s ease, transform .17s ease, box-shadow .17s ease;
+}
+.slga-panel .slga-tab:hover:not([data-active='true']) {
+  background: #d9edf4 !important;
+  border-color: #b6dce8 !important;
+  transform: translateY(-1px);
+}
+.slga-panel .slga-tab[data-active='true'] {
+  color: #05304c !important;
+  border-color: #00b9c8 !important;
+  background: linear-gradient(100deg, #0ce5df, #05bacf) !important;
+  box-shadow: 0 8px 20px rgba(5, 173, 194, .19);
+}
+
+/* Contenedores de solicitudes y documentos */
+.slga-panel .slga-surface {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 35px) !important;
+  border-radius: 19px !important;
+  border: 1px solid #dce8f1 !important;
+  background: #fff !important;
+  box-shadow: 0 6px 24px rgba(15, 52, 83, .052) !important;
+}
+.slga-panel .slga-surface h2 {
+  color: #102b4b;
+  font-size: clamp(21px, 2.3vw, 26px);
+  letter-spacing: -.58px;
+  line-height: 1.25;
+}
+.slga-panel .slga-refresh {
+  min-height: 42px;
+  border: 1px solid #d3e6ef !important;
+  background: #f1f7fa !important;
+  color: #18547a !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  transition: background .17s ease, border-color .17s ease;
+}
+.slga-panel .slga-refresh:hover:not(:disabled) {
+  background: #e1f3f8 !important;
+  border-color: #9bd4df !important;
+}
+.slga-panel .slga-empty {
+  border: 1px dashed #c8dae6;
+  background: linear-gradient(155deg, #f8fbfd, #ecf6fa) !important;
+  border-radius: 15px !important;
+}
+.slga-panel .slga-empty h3 { color: #143a58; }
+.slga-panel .slga-cta,
+.slga-panel .slga-upload-form button[type='submit'] {
+  background: linear-gradient(105deg, #07cbd3, #079cbc) !important;
+  border: 1px solid #049eb4 !important;
+  color: #062941 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 7px 16px rgba(5, 151, 180, .15);
+}
+.slga-panel .slga-request {
+  padding: 20px !important;
+  border: 1px solid #dce9f2 !important;
+  border-left: 4px solid #0dbacc !important;
+  border-radius: 13px !important;
+  background: linear-gradient(100deg, #fafdff, #fff) !important;
+  box-shadow: 0 4px 12px rgba(13, 55, 92, .025);
+}
+.slga-panel .slga-request strong { color: #0b2b48; }
+.slga-panel .slga-request-meta {
+  background: #eef5fa !important;
+  border: 1px solid #d8e7f1 !important;
+  color: #375571 !important;
+}
+.slga-panel .slga-state { border: 1px solid rgba(12, 43, 74, .07); }
+.slga-panel .slga-action-secondary {
+  border: 1px solid #aed7e8 !important;
+  background: #eaf8fc !important;
+  color: #075c88 !important;
+  border-radius: 9px !important;
+  font-weight: 750;
+  transition: background .17s ease;
+}
+.slga-panel .slga-action-secondary:hover:not(:disabled) { background: #d8f2f8 !important; }
+
+/* Gestión de documentos */
+.slga-panel .slga-notice {
+  background: #f2f7fb !important;
+  color: #4c647a !important;
+  border: 1px solid #d7e7f0 !important;
+  border-left: 4px solid #12adc1 !important;
+}
+.slga-panel .slga-upload-form,
+.slga-panel .slga-documents-list {
+  min-width: 0;
+  padding: 23px !important;
+  border: 1px solid #dce9f2 !important;
+  border-radius: 14px !important;
+  background: #fafdff !important;
+}
+.slga-panel .slga-upload-form select,
+.slga-panel .slga-upload-form input {
+  min-height: 45px;
+  border: 1px solid #d1e1ed !important;
+  border-radius: 9px !important;
+  background: #fff !important;
+}
+.slga-panel .slga-upload-form select:focus,
+.slga-panel .slga-upload-form input:focus {
+  outline: 2px solid rgba(10, 212, 216, .55);
+  outline-offset: 1px;
+}
+.slga-panel .slga-document-item {
+  border: 1px solid #dce9f2 !important;
+  border-radius: 11px !important;
+  background: #fff;
+}
+
+/* Formulario de 3 pasos: solo un ajuste visual dentro del panel. */
+.slga-panel .slg-formulario-interno .slg-form-card,
+.slga-panel .slg-formulario-interno .slg-aside-card {
+  border-radius: 16px;
+  border-color: #dce8f1;
+  box-shadow: 0 6px 19px rgba(11, 48, 81, .05);
+}
+.slga-panel .slg-formulario-interno .slg-btn-next { background: #087da7; border-color: #087da7; }
+.slga-panel .slg-formulario-interno .slg-btn-next:hover:not(:disabled) { background: #076588; }
+.slga-panel .slg-formulario-interno .slg-progress > div { background: linear-gradient(90deg, #0876a9, #06d4d7); }
+
+.slga-panel :is(button, input, select, a):focus-visible {
+  outline: 3px solid #53bfd6;
+  outline-offset: 3px;
+}
+.slga-panel button:disabled { cursor: not-allowed; }
+
+@media (max-width: 800px) {
+  .slga-panel .slga-main { padding: 22px 18px 50px !important; }
+  .slga-panel .slga-hero { min-height: 190px; padding: 30px 25px; }
+  .slga-panel .slga-hero::before { right: -30%; }
+  .slga-panel .slga-stats { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)) !important; }
+  .slga-panel .slga-stats .slga-stat-card { padding: 19px !important; }
+}
+@media (max-width: 520px) {
+  .slga-panel .slga-header { padding: 15px 16px !important; gap: 12px !important; }
+  .slga-panel .slga-brand { gap: 10px !important; }
+  .slga-panel .slga-brand-icon { width: 43px !important; height: 43px !important; }
+  .slga-panel .slga-brand > div:last-child > div:first-child { font-size: 14px !important; }
+  .slga-panel .slga-brand > div:last-child > div:nth-child(2) { font-size: 10px !important; }
+  .slga-panel .slga-logout { padding: 9px 11px !important; font-size: 12px; }
+  .slga-panel .slga-main { padding: 16px 12px 38px !important; }
+  .slga-panel .slga-hero { border-radius: 15px; padding: 25px 20px; margin-bottom: 15px !important; }
+  .slga-panel .slga-hero-title { font-size: clamp(25px, 6vw, 31px) !important; }
+  .slga-panel .slga-hero-description { font-size: 12px; }
+  .slga-panel .slga-stats { grid-template-columns: 1fr !important; gap: 11px !important; }
+  .slga-panel .slga-stats .slga-stat-card { min-height: 94px; padding: 17px 19px !important; }
+  .slga-panel .slga-stat-icon { width: 44px; height: 44px; flex-basis: 44px; }
+  .slga-panel .slga-stat-value { font-size: 25px !important; }
+  .slga-panel .slga-tabs { display: grid !important; grid-template-columns: 1fr !important; gap: 8px !important; }
+  .slga-panel .slga-tab { width: 100%; justify-content: center; }
+  .slga-panel .slga-surface { padding: 18px 15px !important; border-radius: 14px !important; }
+  .slga-panel .slga-upload-form, .slga-panel .slga-documents-list { padding: 17px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slga-panel *, .slga-panel *::before, .slga-panel *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+
+/* =============================================================
+   REFINAMIENTO VISUAL · FORMULARIO / ORIENTACIÓN / CIERRE
+   Los estilos se limitan al panel del apoderado.
+   No modifica validaciones ni ninguna acción existente.
+   ============================================================= */
+
+/* Más contraste y menos blanco dentro del formulario, sin cambiar su contenido. */
+.slga-panel .slg-formulario-interno .slg-aside-card {
+  background: linear-gradient(155deg, #ffffff 0%, #f0f8fd 100%) !important;
+  border: 1px solid #cde3ee !important;
+  box-shadow: 0 10px 25px rgba(11, 55, 89, .075) !important;
+}
+.slga-panel .slg-formulario-interno .slg-aside-heading {
+  border-bottom-color: #d4e7f0;
+}
+.slga-panel .slg-formulario-interno .slg-aside-heading h2,
+.slga-panel .slg-formulario-interno .slg-section-heading h3 {
+  color: #0a3455;
+}
+.slga-panel .slg-formulario-interno .slg-mini-icon,
+.slga-panel .slg-formulario-interno .slg-section-icon {
+  background: linear-gradient(135deg, #def6fc, #dcecff) !important;
+  color: #086b98 !important;
+}
+.slga-panel .slg-formulario-interno .slg-step.is-active .slg-step-index {
+  background: #0b4671 !important;
+  border-color: #0b4671 !important;
+  box-shadow: 0 0 0 4px #dcedf6 !important;
+}
+.slga-panel .slg-formulario-interno .slg-aside-bottom {
+  background: #e7f2f9 !important;
+  color: #34617e !important;
+  border: 1px solid #d1e5ee;
+}
+.slga-panel .slg-formulario-interno .slg-form-card {
+  background: #f9fcff !important;
+  border: 1px solid #cfe2ed !important;
+  box-shadow: 0 12px 34px rgba(7, 44, 77, .09) !important;
+}
+.slga-panel .slg-formulario-interno .slg-form-top {
+  background: linear-gradient(100deg, #e6f4fc 0%, #f5fbff 70%, #e8f8fa 100%);
+  border-bottom: 1px solid #d5e8f2;
+}
+.slga-panel .slg-formulario-interno .slg-form-overline {
+  color: #087d9a !important;
+}
+.slga-panel .slg-formulario-interno .slg-form-top h2 {
+  color: #092b48;
+}
+.slga-panel .slg-formulario-interno .slg-form-body {
+  background: linear-gradient(155deg, #fbfdff 0%, #f4f9fd 100%);
+}
+.slga-panel .slg-formulario-interno .slg-input {
+  background: #fff !important;
+  border-color: #cfdeea !important;
+}
+.slga-panel .slg-formulario-interno .slg-input:focus {
+  border-color: #059bb5 !important;
+  box-shadow: 0 0 0 3px rgba(0, 188, 206, .16) !important;
+}
+.slga-panel .slg-formulario-interno .slg-type-card {
+  background: linear-gradient(150deg, #fff, #f1f7fd) !important;
+  border-color: #d4e4ef !important;
+}
+.slga-panel .slg-formulario-interno .slg-type-card.selected {
+  background: #e9f8fc !important;
+  border-color: #078bab !important;
+  box-shadow: 0 0 0 1px #078bab !important;
+}
+.slga-panel .slg-formulario-interno .slg-type-card.selected .slg-type-radio {
+  background: #087da7;
+  border-color: #087da7;
+}
+.slga-panel .slg-formulario-interno .slg-step-badge {
+  background: #dceefa;
+  color: #125477;
+}
+.slga-panel .slg-formulario-interno .slg-information-note {
+  background: #e9f5fb !important;
+  border-color: #d1e6f1 !important;
+}
+.slga-panel .slg-formulario-interno .slg-review-box {
+  background: #f0f7fc;
+  border-color: #d4e6ef;
+}
+
+/* Ocultar únicamente la tarjeta de orientación del formulario del apoderado.
+   No afecta el resto del formulario ni las otras pantallas. */
+.slga-panel .slg-formulario-interno .slg-assist-card {
+  display: none !important;
+}
+
+/* Pie institucional: cierra visualmente las tres vistas del panel. */
+.slga-panel .slga-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  color: #e8f3fb;
+  background: linear-gradient(106deg, #07182f 0%, #092c4c 68%, #07566e 100%);
+  border-top: 3px solid #0fcbd0;
+}
+.slga-panel .slga-footer::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  right: 16%;
+  top: -110px;
+  width: 230px;
+  height: 260px;
+  transform: skewX(-28deg);
+  background: rgba(20, 204, 215, .045);
+}
+.slga-panel .slga-footer-inner,
+.slga-panel .slga-footer-bottom {
+  position: relative;
+  width: min(100%, 1390px);
+  max-width: 1390px;
+  margin: 0 auto;
+  padding-left: clamp(20px, 3vw, 46px);
+  padding-right: clamp(20px, 3vw, 46px);
+}
+.slga-panel .slga-footer-inner {
+  padding-top: 29px;
+  padding-bottom: 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+}
+.slga-panel .slga-footer-identity {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.slga-panel .slga-footer-icon {
+  width: 47px;
+  height: 47px;
+  flex: 0 0 47px;
+  display: grid;
+  place-items: center;
+  color: #2de5e3;
+  border: 1px solid rgba(48, 228, 232, .35);
+  border-radius: 12px;
+  background: rgba(13, 209, 216, .11);
+}
+.slga-panel .slga-footer-identity strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+.slga-panel .slga-footer-identity small,
+.slga-panel .slga-footer-inner p {
+  color: #bbd0df;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.slga-panel .slga-footer-inner p {
+  max-width: 345px;
+  margin: 0;
+}
+.slga-panel .slga-footer-bottom {
+  padding-top: 15px;
+  padding-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  border-top: 1px solid rgba(208, 236, 247, .14);
+  color: #93b5ca;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+  .slga-panel .slga-footer-inner { align-items: flex-start; flex-direction: column; gap: 15px; padding-top: 24px; padding-bottom: 21px; }
+  .slga-panel .slga-footer-bottom { flex-direction: column; }
+}

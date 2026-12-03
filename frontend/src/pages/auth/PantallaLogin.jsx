@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -8,6 +7,7 @@ import {
   LogIn,
   ShieldCheck
 } from 'lucide-react';
+import './AccesoInstitucional.css';
 
 const API_LOGIN = 'http://localhost:3000/api/usuarios/login';
 
@@ -130,6 +130,7 @@ export default function PantallaLogin({ setAutorizado }) {
 
   return (
     <main
+      className="slg-access slg-access-login"
       style={{
         minHeight: '100vh',
         background:
@@ -143,6 +144,7 @@ export default function PantallaLogin({ setAutorizado }) {
       }}
     >
       <section
+        className="slg-access-login-card"
         style={{
           width: '100%',
           maxWidth: 430,
@@ -154,6 +156,7 @@ export default function PantallaLogin({ setAutorizado }) {
         }}
       >
         <div
+          className="slg-access-login-emblem"
           style={{
             width: 65,
             height: 65,
@@ -170,6 +173,7 @@ export default function PantallaLogin({ setAutorizado }) {
         </div>
 
         <p
+          className="slg-access-login-kicker"
           style={{
             textAlign: 'center',
             color: '#b07b2b',
@@ -183,6 +187,7 @@ export default function PantallaLogin({ setAutorizado }) {
         </p>
 
         <h1
+          className="slg-access-login-title"
           style={{
             textAlign: 'center',
             color: '#10294b',
@@ -195,6 +200,7 @@ export default function PantallaLogin({ setAutorizado }) {
         </h1>
 
         <p
+          className="slg-access-login-subtitle"
           style={{
             textAlign: 'center',
             color: '#7588a3',
@@ -223,7 +229,7 @@ export default function PantallaLogin({ setAutorizado }) {
           </div>
         )}
 
-        <form onSubmit={manejarLogin}>
+        <form onSubmit={manejarLogin} className="slg-access-login-form">
           <div style={{ marginBottom: 19 }}>
             <label
               htmlFor="login-correo"
@@ -234,6 +240,7 @@ export default function PantallaLogin({ setAutorizado }) {
 
             <input
               id="login-correo"
+              className="slg-access-input"
               type="email"
               autoComplete="username"
               placeholder="usuario@correo.com"
@@ -256,6 +263,7 @@ export default function PantallaLogin({ setAutorizado }) {
             <div style={{ position: 'relative' }}>
               <input
                 id="login-clave"
+                className="slg-access-input"
                 type={mostrarPassword ? 'text' : 'password'}
                 autoComplete="current-password"
                 placeholder="Ingresa tu contraseña"
@@ -311,6 +319,7 @@ export default function PantallaLogin({ setAutorizado }) {
             }}
           >
             <button
+              className="slg-access-forgot"
               type="button"
               onClick={() =>
                 navigate('/recuperar-password')
@@ -336,6 +345,7 @@ export default function PantallaLogin({ setAutorizado }) {
           {/* BOTÓN DE INICIO DE SESIÓN */}
 
           <button
+            className="slg-access-submit"
             type="submit"
             disabled={cargando}
             style={{
@@ -366,6 +376,7 @@ export default function PantallaLogin({ setAutorizado }) {
         </form>
 
         <div
+          className="slg-access-login-foot"
           style={{
             display: 'flex',
             gap: 9,

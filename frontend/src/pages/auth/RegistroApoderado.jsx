@@ -1,5 +1,5 @@
-
 import { useState } from 'react';
+import './AccesoInstitucional.css';
 import { Link } from 'react-router-dom';
 import {
   GraduationCap,
@@ -289,7 +289,7 @@ export default function RegistroApoderado() {
   };
 
   return (
-    <main style={{
+    <main className="slg-access slg-access-register" style={{
       minHeight: '100vh',
       background: '#f2f5fa',
       fontFamily: 'Segoe UI, Arial, sans-serif',
@@ -310,11 +310,12 @@ export default function RegistroApoderado() {
           .registro-senior-header { padding: 26px 20px !important; }
         }
       `}</style>
-      <div style={{
+      <div className="slg-access-wrap" style={{
         maxWidth: 650,
         margin: '0 auto'
       }}>
         <Link
+          className="slg-access-back"
           to="/"
           style={{
             display: 'inline-flex',
@@ -331,14 +332,14 @@ export default function RegistroApoderado() {
           Volver a la página principal
         </Link>
 
-        <div style={{
+        <div className="slg-access-card" style={{
           borderRadius: 18,
           overflow: 'hidden',
           background: '#fff',
           border: '1px solid #e0e7f0',
           boxShadow: '0 20px 55px rgba(15,35,65,.08)'
         }}>
-          <header className="registro-senior-header" style={{
+          <header className="registro-senior-header slg-access-card-header" style={{
             background: 'linear-gradient(110deg, #10213e, #24456b)',
             padding: '32px',
             color: '#fff'
@@ -394,7 +395,7 @@ export default function RegistroApoderado() {
             </p>
           </header>
 
-          <div className="registro-senior-form-body" style={{ padding: '30px' }}>
+          <div className="registro-senior-form-body slg-access-form-body" style={{ padding: '30px' }}>
             {registrado ? (
               <div style={{
                 textAlign: 'center',
@@ -570,7 +571,7 @@ export default function RegistroApoderado() {
                   />
                 </div>
 
-                <div style={{
+                <div className="slg-access-password-rules" style={{
                   marginTop: 18,
                   padding: 18,
                   borderRadius: 12,
@@ -663,6 +664,7 @@ export default function RegistroApoderado() {
                 )}
 
                 <button
+                  className="slg-access-submit"
                   type="submit"
                   disabled={cargando}
                   style={{
@@ -701,7 +703,7 @@ export default function RegistroApoderado() {
                   </Link>
                 </p>
 
-                <div style={{
+                <div className="slg-access-notice" style={{
                   display: 'flex',
                   alignItems: 'flex-start',
                   gap: 10,

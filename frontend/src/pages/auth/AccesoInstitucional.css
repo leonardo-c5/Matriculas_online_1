@@ -1,0 +1,283 @@
+/* ============================================================
+   I.E. SAN LUIS GONZAGA · ACCESO INSTITUCIONAL
+   Solo presentación: login, recuperación y registro de apoderados.
+   Los estilos están aislados en .slg-access y no afectan el resto.
+   ============================================================ */
+
+.slg-access {
+  --slg-auth-navy: #071c36;
+  --slg-auth-navy-soft: #123a62;
+  --slg-auth-cyan: #10d5d8;
+  --slg-auth-ink: #102d4d;
+  --slg-auth-muted: #657d96;
+  --slg-auth-border: #dce7f2;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  font-family: Inter, 'Segoe UI', Arial, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.slg-access *,
+.slg-access *::before,
+.slg-access *::after { box-sizing: border-box; }
+
+.slg-access button, .slg-access input { font-family: inherit; }
+
+.slg-access-login {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 86% 17%, rgba(22, 197, 212, .20), transparent 38%),
+    radial-gradient(ellipse at 5% 91%, rgba(34, 92, 157, .37), transparent 42%),
+    linear-gradient(125deg, #07172c 0%, #0b2748 55%, #0b395b 100%) !important;
+  padding: 36px 18px !important;
+}
+
+.slg-access-login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(90deg, transparent 10%, #000 100%);
+  z-index: 0;
+}
+
+.slg-access-login .slg-access-login-card {
+  position: relative;
+  z-index: 1;
+  max-width: 480px !important;
+  padding: 36px 35px 29px !important;
+  background: #fff !important;
+  border: 1px solid rgba(197,220,237,.7);
+  border-radius: 22px !important;
+  overflow: hidden;
+  box-shadow: 0 29px 85px rgba(0, 13, 32, .36), 0 3px 10px rgba(7,24,47,.08) !important;
+}
+
+.slg-access-login .slg-access-login-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 235px;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 92% 13%, rgba(20, 212, 223, .20), transparent 33%),
+    linear-gradient(111deg, #081c36 0%, #0b3156 66%, #0c4b69 100%);
+}
+
+.slg-access-login .slg-access-login-card::after {
+  content: '';
+  position: absolute;
+  top: 232px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0bc6da, #14e6e2 65%, #70f0e7);
+  pointer-events: none;
+}
+
+.slg-access-login .slg-access-login-card > * { position: relative; z-index: 1; }
+
+.slg-access-login .slg-access-login-emblem {
+  border-radius: 16px !important;
+  border: 1px solid rgba(42, 218, 225, .50) !important;
+  background: rgba(5, 75, 109, .62) !important;
+  box-shadow: 0 10px 26px rgba(0,10,28,.22), inset 0 0 22px rgba(13,204,215,.11);
+}
+
+.slg-access-login .slg-access-login-emblem svg { color: #48f0ed !important; }
+.slg-access-login .slg-access-login-kicker { color: #49e4e5 !important; }
+.slg-access-login .slg-access-login-title {
+  color: #fff !important;
+  font-size: clamp(23px, 3vw, 28px) !important;
+  letter-spacing: -.6px;
+  font-weight: 850;
+}
+.slg-access-login .slg-access-login-subtitle { color: #c0d8eb !important; }
+.slg-access-login .slg-access-login-form { margin-top: 30px; }
+.slg-access-login .slg-access-login-foot {
+  border-top: 1px solid #e4edf5 !important;
+  color: #70849b !important;
+  font-size: 11px !important;
+}
+
+/* Registro y recuperación: misma superficie azul clara y tarjetas institucionales. */
+.slg-access-register,
+.slg-access-recover {
+  background:
+    radial-gradient(ellipse at 84% 6%, rgba(49,178,203,.11), transparent 37%),
+    radial-gradient(ellipse at 7% 75%, rgba(43,112,193,.06), transparent 42%),
+    #edf4fb !important;
+  color: var(--slg-auth-ink);
+}
+
+.slg-access-register { padding: 95px 16px 65px !important; }
+.slg-access-recover {
+  display: block;
+  padding: 95px 16px 65px !important;
+}
+
+.slg-access .slg-access-wrap { width: 100%; margin: 0 auto !important; }
+.slg-access-register .slg-access-wrap { max-width: 690px !important; }
+.slg-access-recover .slg-access-wrap { max-width: 550px !important; }
+
+.slg-access .slg-access-back {
+  display: inline-flex;
+  align-items: center;
+  position: absolute;
+  top: 25px;
+  left: clamp(18px, 3vw, 52px);
+  z-index: 2;
+  gap: 9px;
+  padding: 11px 14px;
+  margin: 0 !important;
+  background: rgba(255,255,255,.80);
+  color: #193b61 !important;
+  border: 1px solid #d7e5f2;
+  border-radius: 10px;
+  box-shadow: 0 3px 14px rgba(18,48,82,.03);
+  text-decoration: none;
+  font-size: 12px !important;
+  font-weight: 750 !important;
+  transition: background .2s, border-color .2s;
+}
+.slg-access .slg-access-back svg { color: #008ca7; }
+.slg-access .slg-access-back:hover { background: #fff; border-color: #9cc9da; }
+
+.slg-access .slg-access-card {
+  border-radius: 20px !important;
+  background: #fff !important;
+  border: 1px solid #dbe8f2 !important;
+  overflow: hidden;
+  box-shadow: 0 20px 55px rgba(13,44,81,.11) !important;
+}
+
+.slg-access .slg-access-card-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff !important;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(13,202,214,.19), transparent 33%),
+    linear-gradient(111deg, #071b34, #0c3157 69%, #105471) !important;
+  border-bottom: 3px solid #0cd8db;
+}
+.slg-access .slg-access-card-header::before {
+  content: '';
+  position: absolute;
+  right: -90px;
+  top: -125px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  border: 1px solid rgba(187,244,243,.13);
+  box-shadow: 0 0 0 48px rgba(255,255,255,.024), 0 0 0 102px rgba(255,255,255,.018);
+  pointer-events: none;
+  z-index: -1;
+}
+.slg-access .slg-access-card-header h1 {
+  color: #fff !important;
+  font-size: clamp(25px, 3vw, 31px) !important;
+  font-weight: 850;
+  letter-spacing: -.6px;
+  line-height: 1.2;
+}
+.slg-access .slg-access-card-header p { color: #c6dfed !important; }
+.slg-access .slg-access-form-body { background: #fff !important; }
+
+.slg-access-register .slg-access-card-header { padding: 32px 34px 30px !important; }
+.slg-access-register .slg-access-card-header > div:nth-child(2) { color: #52e6df !important; }
+.slg-access-register .slg-access-card-header > div:nth-child(2) svg { color: #52e6df !important; }
+.slg-access-register .slg-access-form-body { padding: 34px !important; }
+.slg-access-register .slg-access-form-body h2 { color: #143655 !important; }
+
+.slg-access-recover .slg-access-card-header { padding: 35px !important; }
+.slg-access-recover .slg-access-card-header > svg { color: #42e4e6 !important; }
+.slg-access-recover .slg-access-form-body { padding: 33px 35px 36px !important; }
+
+/* Formulario: campos y botones homogéneos; los estados de error permanecen. */
+.slg-access input:not([type="checkbox"]) {
+  background: #fbfdff !important;
+  color: #173652 !important;
+  border: 1px solid #d5e2ee !important;
+  border-radius: 10px !important;
+  min-height: 47px;
+  transition: border-color .18s, box-shadow .18s, background .18s;
+}
+.slg-access input::placeholder { color: #96a7bb; }
+.slg-access input:not([type="checkbox"]):not([aria-invalid="true"]):focus {
+  outline: none !important;
+  border-color: #12aebb !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 3px rgba(7,203,216,.17) !important;
+}
+.slg-access input[aria-invalid="true"] { border-color: #c0392b !important; }
+.slg-access input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(192,57,43,.12) !important; }
+.slg-access input:disabled { background: #f0f4f8 !important; cursor: not-allowed; }
+.slg-access label { color: #284665 !important; font-weight: 720 !important; }
+
+.slg-access .slg-access-submit {
+  min-height: 49px;
+  color: #062b3b !important;
+  background: linear-gradient(105deg, #04cbd7 0%, #12e1dc 100%) !important;
+  border: 1px solid #0bc8d5 !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  font-weight: 850 !important;
+  box-shadow: 0 9px 22px rgba(8,168,184,.18);
+  transition: filter .18s, box-shadow .18s, transform .18s;
+}
+.slg-access .slg-access-submit:not(:disabled):hover {
+  filter: brightness(1.035);
+  transform: translateY(-1px);
+  box-shadow: 0 13px 25px rgba(8,168,184,.22);
+}
+.slg-access .slg-access-submit:disabled { opacity: .62 !important; cursor: not-allowed !important; }
+.slg-access .slg-access-forgot { color: #0a648e !important; }
+.slg-access .slg-access-forgot:not(:disabled):hover { text-decoration: underline !important; }
+.slg-access .slg-access-link { color: #0d648e !important; }
+
+.slg-access-register .slg-access-password-rules {
+  background: linear-gradient(120deg, #f2fbfd, #f5f8fe) !important;
+  border: 1px solid #d4e9ee !important;
+  border-radius: 13px !important;
+}
+.slg-access-register .slg-access-notice {
+  color: #426077 !important;
+  background: #eef6fb !important;
+  border: 1px solid #dceaf2;
+}
+
+.slg-access button:focus-visible,
+.slg-access a:focus-visible,
+.slg-access input:focus-visible {
+  outline: 3px solid rgba(10,181,199,.65);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .slg-access-login { padding: 20px 13px !important; }
+  .slg-access-login .slg-access-login-card { padding: 28px 22px 26px !important; }
+  .slg-access-login .slg-access-login-card::before { height: 224px; }
+  .slg-access-login .slg-access-login-card::after { top: 221px; }
+  .slg-access-login .slg-access-login-form { margin-top: 29px; }
+  .slg-access-login .slg-access-login-title { font-size: 23px !important; }
+  .slg-access-register,
+  .slg-access-recover { padding: 82px 13px 45px !important; }
+  .slg-access .slg-access-back { top: 16px; left: 13px; max-width: calc(100% - 26px); }
+  .slg-access-register .slg-access-card-header,
+  .slg-access-recover .slg-access-card-header { padding: 27px 22px !important; }
+  .slg-access-register .slg-access-form-body,
+  .slg-access-recover .slg-access-form-body { padding: 25px 20px !important; }
+  .slg-access .slg-access-card-header h1 { font-size: 25px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slg-access *, .slg-access *::before, .slg-access *::after { transition: none !important; }
+}

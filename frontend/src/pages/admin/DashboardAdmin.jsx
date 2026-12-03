@@ -1584,8 +1584,8 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
   const tasaOcupacion = totalVacantes > 0 ? ((totalOcupadas / totalVacantes) * 100).toFixed(1) : 0;
 
   const pieData = [
-    { name: 'Aprobadas', value: aprobadasCount, color: '#10b981' },
-    { name: 'En proceso', value: procesoCount, color: '#3b82f6' },
+    { name: 'Aprobadas', value: aprobadasCount, color: '#06cdb8' },
+    { name: 'En proceso', value: procesoCount, color: '#2685f6' },
     { name: 'Observadas', value: observadasCount, color: '#f59e0b' },
     { name: 'Rechazadas', value: rechazadasCount, color: '#ef4444' }
   ];
@@ -1594,6 +1594,12 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
     name: grado,
     val: solicitudes.filter(s => (s.grado_solicitado || s.grado) === grado).length
   }));
+
+  // Vista rápida: utiliza exclusivamente las solicitudes obtenidas de la API.
+  // No cambia expedientes ni estados; la ordenación no muta el estado de React.
+  const solicitudesRecientes = [...solicitudes]
+    .sort((a, b) => Number(b.id_solicitud || 0) - Number(a.id_solicitud || 0))
+    .slice(0, 5);
 
   const coloresEstado = {
     pendiente: { fondo: '#fef3c7', letra: '#92400e', nombre: 'Pendiente' },
@@ -1706,6 +1712,10 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
 
         {/* HEADER CON NOMBRE REAL DEL USUARIO LOGUEADO */}
         <div className="no-print admin-header" style={{ height: '70px', backgroundColor: 'white', borderBottom: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 30px' }}>
+          <div className="admin-header-title">
+            <strong>Sistema de Matrícula</strong>
+            <small>{modoSecretaria ? 'Área de Secretaría' : 'Gestión institucional'}</small>
+          </div>
           <div className="admin-search" style={{ display: 'flex', alignItems: 'center', backgroundColor: '#f1f5f9', padding: '8px 15px', borderRadius: '20px', width: '400px' }}>
             <Search size={18} color="#94a3b8" />
             <input type="text" placeholder="Búsqueda avanzada global..." value={busquedaGlobal} onChange={(e) => setBusquedaGlobal(e.target.value)} style={{ border: 'none', backgroundColor: 'transparent', outline: 'none', marginLeft: '10px', width: '100%' }} />
@@ -1781,12 +1791,68 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
                       <BarChart data={barData} margin={{ top: 10, right: 8, left: 0, bottom: 0 }}>
                         <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 12 }} />
                         <Tooltip cursor={{ fill: '#f4f7fc' }} />
-                        <Bar dataKey="val" name="Solicitudes" fill="#2563eb" radius={[7, 7, 0, 0]} maxBarSize={54} />
+                        <Bar dataKey="val" name="Solicitudes" fill="#2685f6" radius={[7, 7, 0, 0]} maxBarSize={54} />
                       </BarChart>
                     </ResponsiveContainer>
                   ) : <p className="admin-empty-chart">Aún no hay solicitudes por grado.</p>}
                 </div>
               </div>
+
+              <section className="admin-recent" aria-label="Últimas solicitudes de matrícula">
+                <div className="admin-recent-head">
+                  <div className="admin-recent-heading">
+                    <span className="admin-recent-icon"><ClipboardList size={21} /></span>
+                    <div>
+                      <h3>Últimas solicitudes</h3>
+                      <p>Expedientes recientes registrados en el sistema.</p>
+                    </div>
+                  </div>
+                  <button type="button" className="admin-recent-all" onClick={() => {
+                    setFiltroEstado('todos');
+                    setBusquedaMatriculas('');
+                    setBusquedaGlobal('');
+                    setModuloActivo('matriculas');
+                  }}>
+                    Ver todas <ChevronRight size={17} />
+                  </button>
+                </div>
+                <div className="admin-recent-scroll">
+                  <table className="admin-recent-table">
+                    <thead><tr>
+                      <th>N.º</th><th>Estudiante</th><th>Apoderado</th>
+                      <th>Tipo</th><th>Grado / Sección</th><th>Fecha</th>
+                      <th>Estado</th><th>Acciones</th>
+                    </tr></thead>
+                    <tbody>
+                      {solicitudesRecientes.map(sol => (
+                        <tr key={sol.id_solicitud}>
+                          <td className="admin-recent-number">#{String(sol.id_solicitud).padStart(4, '0')}</td>
+                          <td>
+                            <span className="admin-recent-student">
+                              <span className="admin-recent-avatar"><UserRound size={17} /></span>
+                              <span><strong>{[sol.primer_nombre, sol.segundo_nombre, sol.apellido_paterno, sol.apellido_materno].filter(Boolean).join(' ') || 'Estudiante sin nombre'}</strong><small>DNI: {sol.numero_documento || 'No registrado'}</small></span>
+                            </span>
+                          </td>
+                          <td>{[sol.nombres_apoderado, sol.apellidos_apoderado].filter(Boolean).join(' ') || 'Pendiente'}</td>
+                          <td><span className="admin-recent-type">{{ nuevo_ingreso: 'Nuevo ingreso', continuidad: 'Continuidad', traslado: 'Traslado' }[sol.tipo_matricula] || sol.tipo_matricula || 'Sin especificar'}</span></td>
+                          <td>{sol.grado_solicitado || sol.grado || 'Sin grado'}{sol.seccion ? ` · ${sol.seccion}` : ''}</td>
+                          <td>{sol.fecha_solicitud ? new Date(sol.fecha_solicitud).toLocaleDateString('es-PE') : 'Sin fecha'}</td>
+                          <td><span className={`admin-recent-state is-${sol.estado || 'pendiente'}`}>{(coloresEstado[sol.estado] || coloresEstado.pendiente).nombre}</span></td>
+                          <td>
+                            <button type="button" className="admin-recent-view" aria-label={`Ver expediente ${sol.id_solicitud}`} title="Ver expediente" onClick={() => {
+                              setFiltroEstado('todos');
+                              setBusquedaMatriculas(String(sol.id_solicitud));
+                              setBusquedaGlobal('');
+                              setModuloActivo('matriculas');
+                            }}><FileSearch size={17} /></button>
+                          </td>
+                        </tr>
+                      ))}
+                      {!solicitudesRecientes.length && <tr><td colSpan={8} className="admin-recent-empty">{cargandoSolicitudes ? 'Cargando solicitudes...' : 'Todavía no hay solicitudes registradas.'}</td></tr>}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
             </>
           )}
 

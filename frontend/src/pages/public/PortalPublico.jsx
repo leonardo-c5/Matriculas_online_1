@@ -77,68 +77,47 @@ function Campo({ formData, onValueChange, label, name, required = false, type = 
 
 
 export default function PortalPublico() {
+  // El portal es informativo: el trámite real se realiza en el panel del apoderado.
   const [cuenta] = useState(obtenerCuenta);
   const destinoCuenta = cuenta ? DESTINOS_POR_ROL[cuenta.rol] : '/login';
-  const destinoSolicitud = cuenta ? destinoCuenta : '/registro';
+  const destinoMatricula = cuenta ? destinoCuenta : '/registro';
 
   return (
-    <div className="slg-site slg-portal-home">
-      <div className="slg-home-utility">
-        <div className="slg-container slg-home-utility-inner">
-          <span>Institución Educativa Emblemática · Ica, Perú</span>
-          <span><ShieldCheck size={13} aria-hidden="true"/> Matrícula escolar</span>
-        </div>
-      </div>
-
-      <header className="slg-home-header">
-        <div className="slg-container slg-home-header-inner">
-          <Link to="/" className="slg-home-brand" aria-label="Ir al inicio del portal">
-            <span className="slg-home-brand-mark" aria-hidden="true">
-              <Shield size={41} strokeWidth={1.5}/><b>SLG</b>
-            </span>
-            <span className="slg-home-brand-name">
-              <strong>I.E. San Luis Gonzaga de Ica</strong>
-              <small>Institución Educativa Emblemática</small>
-            </span>
+    <div className="slg-site slg-portal-home slg-v3-home">
+      <header className="slg-v3-header">
+        <div className="slg-container slg-v3-header-inner">
+          <Link to="/" className="slg-v3-brand" aria-label="Inicio, San Luis Gonzaga de Ica">
+            <span className="slg-v3-shield" aria-hidden="true"><Shield size={44} strokeWidth={1.6}/><b>S.L.G.</b></span>
+            <span><small>I.E. Emblemática</small><strong>San Luis Gonzaga</strong><small>de Ica</small></span>
           </Link>
 
-          <nav className="slg-home-nav" aria-label="Información del portal">
-            <a href="#inicio">Inicio</a>
-            <a href="#proceso">Proceso</a>
-            <a href="#modalidades">Modalidades</a>
-            <a href="#informacion">Información</a>
+          <nav className="slg-v3-navigation" aria-label="Navegación principal">
+            <a href="#inicio" className="is-current">Inicio</a>
+            <a href="#institucion">El colegio</a>
+            <a href="#proceso">Proceso de matrícula</a>
+            <a href="#orientacion">Orientación</a>
+            <a href="#institucion">Información</a>
           </nav>
 
-          <div className="slg-home-header-access">
+          <div className="slg-v3-access">
             {cuenta ? (
-              <Link to={destinoCuenta} className="slg-home-access-primary">
-                <UserRound size={17} aria-hidden="true"/> Mi panel
-              </Link>
+              <Link to={destinoCuenta} className="slg-v3-signup"><UserRound size={17}/> Mi panel</Link>
             ) : (
               <>
-                <Link className="slg-home-access-outline" to="/login">
-                  <LogIn size={16} aria-hidden="true"/> Iniciar sesión
-                </Link>
-                <Link to="/registro" className="slg-home-access-primary">
-                  <UserPlus size={16} aria-hidden="true"/> Registrarse
-                </Link>
+                <Link to="/login" className="slg-v3-signin"><LogIn size={17}/> Iniciar sesión</Link>
+                <Link to="/registro" className="slg-v3-signup"><UserPlus size={18}/> Registrarse</Link>
               </>
             )}
-            <details className="slg-home-mobile-menu" onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
-            }}>
-              <summary aria-label="Abrir menú de acceso"><UserRound size={20}/><ChevronDown size={14}/></summary>
-              <div className="slg-home-mobile-dropdown">
-                {cuenta ? (
-                  <Link to={destinoCuenta}><UserRound size={16}/> Mi panel</Link>
-                ) : (
-                  <>
-                    <Link to="/login"><LogIn size={16}/> Iniciar sesión</Link>
-                    <Link to="/registro"><UserPlus size={16}/> Registrarse</Link>
-                  </>
-                )}
+            <details className="slg-v3-mobile-menu">
+              <summary aria-label="Abrir menú de navegación"><ChevronDown size={20}/></summary>
+              <div>
+                <a href="#institucion">El colegio</a>
                 <a href="#proceso">Proceso de matrícula</a>
-                <a href="#modalidades">Modalidades</a>
+                <a href="#orientacion">Orientación</a>
+                {cuenta ? <Link to={destinoCuenta}>Mi panel</Link> : <>
+                  <Link to="/login">Iniciar sesión</Link>
+                  <Link to="/registro">Registrarse</Link>
+                </>}
               </div>
             </details>
           </div>
@@ -146,122 +125,82 @@ export default function PortalPublico() {
       </header>
 
       <main>
-        <section className="slg-home-hero" id="inicio" aria-labelledby="slg-home-heading">
-          <div className="slg-container slg-home-hero-inner">
-            <div className="slg-home-hero-content">
-              <div className="slg-home-eyebrow"><span/> GESTIÓN ESCOLAR DIGITAL</div>
-              <h1 id="slg-home-heading">Una nueva forma de <span>iniciar tu matrícula.</span></h1>
-              <p>
-                Conoce cómo presentar una solicitud de matrícula, revisa las modalidades disponibles
-                y realiza el seguimiento de tu expediente desde tu cuenta de apoderado.
-              </p>
-              <div className="slg-home-hero-ctas">
-                <Link to={destinoSolicitud} className="slg-home-main-cta">
-                  <ClipboardCheck size={19} aria-hidden="true"/>
-                  {cuenta ? 'Ir a mi panel' : 'Solicitar matrícula'}
-                  <ArrowRight size={18} aria-hidden="true"/>
-                </Link>
-                <a className="slg-home-quiet-cta" href="#proceso">
-                  ¿Cómo funciona? <ChevronRight size={18} aria-hidden="true"/>
-                </a>
-              </div>
-              <div className="slg-home-hero-points">
-                <span><CheckCircle2 size={16}/> Registro organizado</span>
-                <span><ShieldCheck size={16}/> Acceso personal</span>
-                <span><FileCheck2 size={16}/> Seguimiento del trámite</span>
+        <section id="inicio" className="slg-v3-hero" aria-labelledby="slg-v3-title">
+          <div className="slg-v3-hero-building" aria-hidden="true">
+            <img src="/colegio-ilustrativo-slg.webp" alt="" loading="eager" decoding="async" />
+          </div>
+          <div className="slg-v3-hero-sweep" aria-hidden="true" />
+          <div className="slg-container slg-v3-hero-inner">
+            <div className="slg-v3-hero-copy">
+              <span className="slg-v3-eyebrow">PORTAL DE MATRÍCULA ESCOLAR</span>
+              <h1 id="slg-v3-title">I.E. Emblemática <span>San Luis Gonzaga de Ica</span></h1>
+              <p>Registra tu solicitud de matrícula desde tu cuenta de apoderado, adjunta los documentos correspondientes y consulta el estado de tu trámite.</p>
+              <div className="slg-v3-hero-actions">
+                <Link to={destinoMatricula} className="slg-v3-btn slg-v3-btn-accent"><ClipboardCheck size={20}/> {cuenta ? 'Ir a mi panel' : 'Iniciar matrícula'} <ArrowRight size={19}/></Link>
+                <a href="#proceso" className="slg-v3-btn slg-v3-btn-outline"><Info size={18}/> Conoce el proceso</a>
               </div>
             </div>
-            <div className="slg-home-hero-card" aria-label="Portal institucional de educación secundaria">
-              <span className="slg-home-hero-card-icon" aria-hidden="true"><GraduationCap size={31}/></span>
-              <span className="slg-home-hero-card-label">PORTAL INSTITUCIONAL</span>
-              <strong>Educación secundaria</strong>
-              <p>Un espacio digital para presentar solicitudes y consultar su estado desde tu cuenta.</p>
-              <div className="slg-home-hero-card-location"><MapPin size={16} aria-hidden="true"/> Ica · Perú</div>
+          </div>
+          <div className="slg-container slg-v3-benefits">
+            <div><ShieldCheck size={26}/><span>Registro de solicitudes<br/>con cuenta personal</span></div>
+            <div><ClipboardCheck size={26}/><span>Revisión por<br/>Secretaría</span></div>
+            <div><FileCheck2 size={26}/><span>Documentos<br/>del expediente</span></div>
+            <div><CheckCircle2 size={26}/><span>Seguimiento del<br/>estado del trámite</span></div>
+          </div>
+          <span className="slg-v3-illustration-note">Imagen ilustrativa del colegio, no fotografía oficial.</span>
+        </section>
+
+        <section id="proceso" className="slg-v3-process" aria-labelledby="slg-v3-process-title">
+          <div className="slg-container slg-v3-process-inner">
+            <div className="slg-v3-process-intro">
+              <span className="slg-v3-process-icon"><CalendarDays size={30}/></span>
+              <div><h2 id="slg-v3-process-title">Proceso de matrícula <span>en 3 pasos</span></h2><p>Un trámite organizado, desde la cuenta de apoderado.</p></div>
+            </div>
+            <ol className="slg-v3-steps">
+              <li><span className="slg-v3-step-icon"><UserPlus size={26}/></span><div><b>01</b><strong>Registra tu cuenta</strong><p>Crea una cuenta de apoderado o inicia sesión.</p></div></li>
+              <li><span className="slg-v3-step-icon"><ClipboardCheck size={26}/></span><div><b>02</b><strong>Presenta la solicitud</strong><p>Completa los datos del estudiante y adjunta documentos.</p></div></li>
+              <li><span className="slg-v3-step-icon"><CheckCircle2 size={26}/></span><div><b>03</b><strong>Consulta el estado</strong><p>Revisa la decisión y las observaciones de Secretaría.</p></div></li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="institucion" className="slg-v3-institution" aria-labelledby="slg-v3-school-title">
+          <div className="slg-container slg-v3-institution-grid">
+            <div className="slg-v3-institution-intro">
+              <div className="slg-v3-institution-icon"><School size={33}/></div>
+              <h2 id="slg-v3-school-title">Sobre la institución</h2>
+              <p>San Luis Gonzaga forma parte de la historia educativa de Ica. Su trayectoria se remonta al siglo XVIII y fue reconocida como institución educativa emblemática en 2010.</p>
+              <a href="https://identicole.minedu.gob.pe/colegio/02754380" target="_blank" rel="noopener noreferrer">Consultar ficha del MINEDU <ArrowRight size={17}/></a>
+            </div>
+            <div className="slg-v3-school-facts">
+              <div><CalendarDays size={29}/><span>Trayectoria</span><strong>Siglo XVIII</strong><p>Antecedentes históricos del colegio.</p></div>
+              <div><MapPin size={29}/><span>Dirección</span><strong>Av. José Matías Manzanilla 187</strong><p>Ica, Perú.</p></div>
+              <div><School size={29}/><span>Gestión educativa</span><strong>UGEL Ica</strong><p>Institución pública.</p></div>
+              <div><GraduationCap size={29}/><span>Nivel educativo</span><strong>Secundaria</strong><p>1.º a 5.º grado.</p></div>
+              <div><UsersRound size={29}/><span>Turnos</span><strong>Mañana y tarde</strong><p>Educación secundaria de varones.</p></div>
             </div>
           </div>
         </section>
 
-        <section className="slg-home-section slg-home-process" id="proceso" aria-labelledby="slg-home-process-title">
-          <div className="slg-container">
-            <div className="slg-home-section-heading">
-              <span>PROCESO DIGITAL</span>
-              <h2 id="slg-home-process-title">¿Cómo funciona?</h2>
-              <p>Un proceso claro para presentar tu solicitud y consultar su resultado.</p>
-            </div>
-            <div className="slg-home-steps">
-              <article className="slg-home-step">
-                <div className="slg-home-step-icon"><UserRound size={26}/></div>
-                <div><span className="slg-home-step-number">PASO 01</span><h3>Crea tu cuenta o ingresa</h3><p>Regístrate como apoderado con tu correo y contraseña, o inicia sesión si ya tienes una cuenta.</p></div>
-              </article>
-              <article className="slg-home-step">
-                <div className="slg-home-step-icon"><ClipboardCheck size={26}/></div>
-                <div><span className="slg-home-step-number">PASO 02</span><h3>Presenta tu solicitud</h3><p>Completa los datos del estudiante y envía la solicitud. Podrás adjuntar documentos desde tu panel personal.</p></div>
-              </article>
-              <article className="slg-home-step">
-                <div className="slg-home-step-icon"><BadgeCheck size={26}/></div>
-                <div><span className="slg-home-step-number">PASO 03</span><h3>Consulta el estado</h3><p>Revisa el avance del expediente y atiende posibles observaciones.</p></div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section className="slg-home-section slg-home-modalities" id="modalidades" aria-labelledby="slg-home-modalities-title">
-          <div className="slg-container">
-            <div className="slg-home-section-heading">
-              <span>TIPOS DE TRÁMITE</span>
-              <h2 id="slg-home-modalities-title">Modalidades de matrícula</h2>
-              <p>Identifica cuál corresponde a la situación del estudiante.</p>
-            </div>
-            <div className="slg-home-modality-grid">
-              <article className="slg-home-modality">
-                <div className="slg-home-modality-icon"><GraduationCap size={27}/></div>
-                <h3>Nuevo ingreso</h3>
-                <p>Para estudiantes que solicitan ingresar por primera vez a la institución.</p>
-                <small>Ejemplo: ingreso a 1.º de secundaria.</small>
-              </article>
-              <article className="slg-home-modality">
-                <div className="slg-home-modality-icon"><ArrowRight size={27}/></div>
-                <h3>Traslado</h3>
-                <p>Para estudiantes que provienen de otra institución educativa.</p>
-                <small>Ejemplo: cambio de colegio durante secundaria.</small>
-              </article>
-              <article className="slg-home-modality">
-                <div className="slg-home-modality-icon"><BookOpen size={27}/></div>
-                <h3>Continuidad</h3>
-                <p>Para estudiantes que ya pertenecen al colegio y continúan sus estudios.</p>
-                <small>Ejemplo: continuar al siguiente grado escolar.</small>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section className="slg-home-section slg-home-information" id="informacion" aria-labelledby="slg-home-info-title">
-          <div className="slg-container">
-            <div className="slg-home-section-heading">
-              <span>ORIENTACIÓN INSTITUCIONAL</span>
-              <h2 id="slg-home-info-title">Antes de comenzar</h2>
-              <p>Ten presente estas consideraciones durante el proceso.</p>
-            </div>
-            <div className="slg-home-information-grid">
-              <article className="slg-home-information-card">
-                <div className="slg-home-information-icon"><FileText size={23}/></div>
-                <div><h3>Documentos y requisitos</h3><p>La institución comunicará los documentos requeridos según la modalidad. El personal autorizado revisará cada expediente.</p></div>
-              </article>
-              <article className="slg-home-information-card">
-                <div className="slg-home-information-icon"><Info size={23}/></div>
-                <div><h3>Condiciones del proceso</h3><p>Las fechas y las vacantes se informarán cuando sean confirmadas. Presentar una solicitud no garantiza su aprobación.</p></div>
-              </article>
+        <section id="orientacion" className="slg-v3-guidance" aria-labelledby="slg-v3-guidance-title">
+          <div className="slg-container slg-v3-guidance-inner">
+            <div><span>ORIENTACIÓN PARA APODERADOS</span><h2 id="slg-v3-guidance-title">¿Necesitas información antes de comenzar?</h2><p>Los requisitos y la asignación de vacantes deben ser revisados por el personal autorizado.</p></div>
+            <div className="slg-v3-guidance-actions">
+              <a href="#proceso" className="slg-v3-btn slg-v3-btn-outline"><BookOpen size={19}/> Ver los pasos</a>
+              <Link to={destinoMatricula} className="slg-v3-btn slg-v3-btn-accent"><UserPlus size={19}/> {cuenta ? 'Mi panel' : 'Crear cuenta'} <ArrowRight size={18}/></Link>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="slg-home-footer">
-        <div className="slg-container slg-home-footer-inner">
-          <span className="slg-home-footer-brand"><ShieldCheck size={19}/> I.E. Emblemática San Luis Gonzaga · Ica, Perú</span>
-          <small>Portal de matrícula escolar</small>
-          <Link to={cuenta ? destinoCuenta : '/login'}><LockKeyhole size={15}/> Acceso de apoderados</Link>
+      <footer className="slg-v3-footer">
+        <div className="slg-container slg-v3-footer-grid">
+          <div className="slg-v3-footer-school"><div className="slg-v3-footer-shield"><Shield size={33}/><b>SLG</b></div><div><strong>I.E. Emblemática<br/>San Luis Gonzaga de Ica</strong><p>Portal de registro y seguimiento de solicitudes.</p></div></div>
+          <div className="slg-v3-footer-details"><strong>Ubicación</strong><span><MapPin size={17}/> Av. José Matías Manzanilla 187, Ica</span><span><School size={17}/> UGEL Ica · Secundaria</span></div>
+          <div className="slg-v3-footer-links"><strong>Accesos</strong><Link to="/login">Iniciar sesión</Link><Link to="/registro">Registro de apoderado</Link><a href="#proceso">Proceso de matrícula</a></div>
+          <div className="slg-v3-footer-links"><strong>Fuentes institucionales</strong><a href="https://identicole.minedu.gob.pe/colegio/02754380" target="_blank" rel="noopener noreferrer">Ficha MINEDU <ArrowRight size={14}/></a><a href="https://museo-escuelaperuana.pucp.edu.pe/historias/colegio-san-luis-gonzaga/" target="_blank" rel="noopener noreferrer">Historia del colegio <ArrowRight size={14}/></a></div>
         </div>
+        <div className="slg-container slg-v3-footer-bottom"><span>San Luis Gonzaga de Ica · Portal de matrícula</span><span>Presentar una solicitud no significa que haya sido aprobada.</span></div>
       </footer>
     </div>
   );
