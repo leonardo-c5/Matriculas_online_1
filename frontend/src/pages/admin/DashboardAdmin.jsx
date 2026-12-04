@@ -675,7 +675,7 @@ function GestionUsuariosAdmin({ onNuevoUsuario, refreshKey, busquedaGlobal = '' 
     setCargando(true);
     setError('');
     try {
-      const respuesta = await authFetch('http://localhost:3000/api/usuarios?archivo=todos', { cache: 'no-store' });
+      const respuesta = await authFetch('/api/usuarios?archivo=todos', { cache: 'no-store' });
       const resultado = await respuesta.json().catch(() => ({}));
       if (!respuesta.ok) throw new Error(resultado.error || `No se pudo consultar usuarios (HTTP ${respuesta.status}).`);
       if (!Array.isArray(resultado)) throw new Error('El servidor no devolvió una lista de usuarios.');
@@ -725,7 +725,7 @@ function GestionUsuariosAdmin({ onNuevoUsuario, refreshKey, busquedaGlobal = '' 
       setErrorAccion('Ingresa un motivo de 8 a 500 caracteres.');
       return;
     }
-    const base = `http://localhost:3000/api/usuarios/${usuario.id_usuario}`;
+    const base = `/api/usuarios/${usuario.id_usuario}`;
     const ruta = tipo === 'archivar' ? `${base}/archivar`
       : tipo === 'restaurar' ? `${base}/restaurar` : `${base}/estado`;
     const datos = tipo === 'archivar' ? { motivo: motivoLimpio }
@@ -972,7 +972,7 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
     setCargandoSolicitudes(true);
     setErrorSolicitudes('');
     try {
-      const respuesta = await authFetch('http://localhost:3000/api/matriculas');
+      const respuesta = await authFetch('/api/matriculas');
       const datos = await respuesta.json().catch(() => ({}));
       if (!respuesta.ok) {
         throw new Error(datos.error || `Error HTTP ${respuesta.status}`);
@@ -993,7 +993,7 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
   // Matrículas, reportes y otros módulos continúan usando exclusivamente `grados`.
   const cargarGrados = async () => {
     try {
-      const respuesta = await authFetch('http://localhost:3000/api/grados');
+      const respuesta = await authFetch('/api/grados');
       const datos = await respuesta.json().catch(() => ({}));
       if (!respuesta.ok || !Array.isArray(datos)) {
         throw new Error(datos.error || `Error HTTP ${respuesta.status}`);
@@ -1018,7 +1018,7 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
     setErrorGrado('');
     try {
       const respuesta = await authFetch(
-        `http://localhost:3000/api/grados?id_periodo=${encodeURIComponent(idPeriodo)}`
+        `/api/grados?id_periodo=${encodeURIComponent(idPeriodo)}`
       );
       const datos = await respuesta.json().catch(() => ({}));
       if (!respuesta.ok || !Array.isArray(datos)) {
@@ -1047,7 +1047,7 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
     setCargandoDocumentos(true);
     setErrorDocumentos('');
     try {
-      const respuesta = await authFetch('http://localhost:3000/api/documentos');
+      const respuesta = await authFetch('/api/documentos');
       const datos = await respuesta.json().catch(() => ({}));
       if (!respuesta.ok) throw new Error(datos.error || `Error HTTP ${respuesta.status}`);
       if (!Array.isArray(datos)) throw new Error('El servidor no devolvió una lista de documentos.');
@@ -1062,7 +1062,7 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
   const cargarPeriodos = async () => {
     setCargandoPeriodos(true);
     try {
-      const respuesta = await authFetch('http://localhost:3000/api/periodos');
+      const respuesta = await authFetch('/api/periodos');
       const datos = await respuesta.json().catch(() => ({}));
       if (!respuesta.ok) {
         throw new Error(datos.error || `Error HTTP ${respuesta.status}`);
@@ -1083,7 +1083,7 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
     setCargandoEstudiantes(true);
     setErrorEstudiantes('');
     try {
-      const respuesta = await authFetch('http://localhost:3000/api/estudiantes');
+      const respuesta = await authFetch('/api/estudiantes');
       const datos = await respuesta.json().catch(() => ({}));
       if (!respuesta.ok) throw new Error(datos.error || `Error HTTP ${respuesta.status}`);
       if (!Array.isArray(datos)) throw new Error('La API no devolvió una lista de estudiantes.');
@@ -1099,7 +1099,7 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
     setCargandoApoderados(true);
     setErrorApoderados('');
     try {
-      const respuesta = await authFetch('http://localhost:3000/api/apoderados/directorio');
+      const respuesta = await authFetch('/api/apoderados/directorio');
       const datos = await respuesta.json().catch(() => ({}));
       if (!respuesta.ok || !Array.isArray(datos)) {
         throw new Error(datos.error || `Error HTTP ${respuesta.status}`);
@@ -1119,7 +1119,7 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
     cargarDocumentos();
     cargarGrados();
     if (esAdmin) {
-      authFetch('http://localhost:3000/api/usuarios')
+      authFetch('/api/usuarios')
         .then(res => res.json()).then(setUsuarios).catch(console.error);
     } else {
       setUsuarios([]);
@@ -1132,7 +1132,7 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
     setCargandoAuditoria(true);
     setErrorAuditoria('');
     try {
-      const respuesta = await authFetch('http://localhost:3000/api/matriculas/auditoria');
+      const respuesta = await authFetch('/api/matriculas/auditoria');
       const datos = await respuesta.json().catch(() => ({}));
       if (!respuesta.ok) throw new Error(datos.error || `Error HTTP ${respuesta.status}`);
       if (!Array.isArray(datos)) throw new Error('La API de auditoría no devolvió una lista.');
@@ -1183,7 +1183,7 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
     }
     try {
       const respuesta = await authFetch(
-        `http://localhost:3000/api/matriculas/${solicitud.id_solicitud}/${accion.ruta}`,
+        `/api/matriculas/${solicitud.id_solicitud}/${accion.ruta}`,
         { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(accion.body) }
       );
       const contenido = await respuesta.json().catch(() => ({}));
@@ -1250,7 +1250,7 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
     setErrorDocumentos('');
     setProcesandoDocumento(true);
     try {
-      const respuesta = await authFetch(`http://localhost:3000/api/documentos/${doc.id_documento}/archivo`);
+      const respuesta = await authFetch(`/api/documentos/${doc.id_documento}/archivo`);
       if (!respuesta.ok) {
         const datos = await respuesta.json().catch(() => ({}));
         throw new Error(datos.error || `No se pudo obtener el archivo (HTTP ${respuesta.status}).`);
@@ -1286,7 +1286,7 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
     setProcesandoDocumento(true);
     setErrorDocumentos('');
     try {
-      const respuesta = await authFetch(`http://localhost:3000/api/documentos/${documentoSeleccionado.id_documento}/estado`, {
+      const respuesta = await authFetch(`/api/documentos/${documentoSeleccionado.id_documento}/estado`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ estado: decisionDocumento, observacion: decisionDocumento === 'Observado' ? motivoObservacionDoc.trim() : '' })
@@ -1352,8 +1352,8 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
     setErrorGrado('');
     try {
       const url = gradoEdicion
-        ? `http://localhost:3000/api/grados/${gradoEdicion.id_aula}`
-        : 'http://localhost:3000/api/grados';
+        ? `/api/grados/${gradoEdicion.id_aula}`
+        : '/api/grados';
       const respuesta = await authFetch(url, {
         method: gradoEdicion ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1393,7 +1393,7 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
     setGuardandoNuevoUsuario(true);
     setErrorNuevoUsuario('');
     try {
-      const respuesta = await authFetch('http://localhost:3000/api/usuarios', {
+      const respuesta = await authFetch('/api/usuarios', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(nuevoUsuario)
@@ -1428,7 +1428,7 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
       if (nuevoPeriodo.fecha_fin < nuevoPeriodo.fecha_inicio) {
         throw new Error('La fecha final no puede ser anterior a la inicial.');
       }
-      const respuesta = await authFetch('http://localhost:3000/api/periodos', {
+      const respuesta = await authFetch('/api/periodos', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...nuevoPeriodo, nombre_periodo: nombre })
@@ -1454,7 +1454,7 @@ export default function DashboardAdmin({ setAutorizado, modoSecretaria = false }
     setErrorPeriodo('');
     setAvisoPeriodo('');
     try {
-      const respuesta = await authFetch(`http://localhost:3000/api/periodos/${id_periodo}/activar`, {
+      const respuesta = await authFetch(`/api/periodos/${id_periodo}/activar`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' }
       });

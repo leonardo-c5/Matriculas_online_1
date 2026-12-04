@@ -22,7 +22,7 @@ const TIPOS = [
 ];
 
 const GRADOS = ['1° Sec', '2° Sec', '3° Sec', '4° Sec', '5° Sec'];
-const API_BASE = 'http://localhost:3000/api/matriculas';
+const API_BASE = '/api/matriculas';
 const API = `${API_BASE}/enviar`;
 
 const DESTINOS_POR_ROL = {

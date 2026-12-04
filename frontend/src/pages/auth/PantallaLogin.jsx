@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import './AccesoInstitucional.css';
 
-const API_LOGIN = 'http://localhost:3000/api/usuarios/login';
+const API_LOGIN = '/api/usuarios/login';
 
 const RUTAS = {
   Administrador: '/admin',

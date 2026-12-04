@@ -20,8 +20,8 @@ import {
   Files
 } from 'lucide-react';
 
-const API = 'http://localhost:3000/api/matriculas';
-const API_DOCUMENTOS = 'http://localhost:3000/api/documentos';
+const API = '/api/matriculas';
+const API_DOCUMENTOS = '/api/documentos';
 const TAMANO_MAXIMO = 3 * 1024 * 1024;
 const TIPOS_PERMITIDOS = ['application/pdf', 'image/jpeg', 'image/png'];
 

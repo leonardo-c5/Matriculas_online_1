@@ -10,7 +10,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 
-const API = 'http://localhost:3000/api/usuarios';
+const API = '/api/usuarios';
 
 const estiloCampo = {
   width: '100%',

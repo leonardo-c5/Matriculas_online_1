@@ -13,7 +13,7 @@ import {
   Check
 } from 'lucide-react';
 
-const API = 'http://localhost:3000/api/usuarios/registro-apoderado';
+const API = '/api/usuarios/registro-apoderado';
 
 const INICIAL = {
   nombres: '',
