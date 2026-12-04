@@ -262,15 +262,92 @@
 }
 
 @media (max-width: 600px) {
-  .slg-access-login { padding: 20px 13px !important; }
-  .slg-access-login .slg-access-login-card { padding: 28px 22px 26px !important; }
-  .slg-access-login .slg-access-login-card::before { height: 224px; }
-  .slg-access-login .slg-access-login-card::after { top: 221px; }
-  .slg-access-login .slg-access-login-form { margin-top: 29px; }
-  .slg-access-login .slg-access-login-title { font-size: 23px !important; }
+  /* Login móvil: tarjeta blanca y fondo celeste del modelo de referencia. */
+  .slg-access-login {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 28px 17px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background:
+      radial-gradient(ellipse at 5% 3%, rgba(130, 220, 237, .44), transparent 42%),
+      linear-gradient(165deg, #d7f6fb 0%, #f2fcff 47%, #e3f3fa 100%) !important;
+  }
+  .slg-access-login::before {
+    background-image:
+      linear-gradient(to bottom, rgba(219, 249, 255, .19), rgba(235, 250, 255, .8) 75%, #edf9fd),
+      url('/colegio-ilustrativo-slg.webp');
+    background-position: center top, 65% 8px;
+    background-repeat: no-repeat;
+    background-size: cover, auto 205px;
+    opacity: .28;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 50%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 50%);
+  }
+  .slg-access-login .slg-access-login-card {
+    width: 100%;
+    max-width: 390px !important;
+    padding: 29px 23px 25px !important;
+    background: rgba(255, 255, 255, .98) !important;
+    border: 1px solid #e5eff6 !important;
+    border-radius: 24px !important;
+    box-shadow: 0 14px 34px rgba(25, 86, 115, .14) !important;
+  }
+  /* Se ocultan únicamente las capas decorativas oscuras del login de escritorio. */
+  .slg-access-login .slg-access-login-card::before,
+  .slg-access-login .slg-access-login-card::after {
+    content: none !important;
+    display: none !important;
+  }
+  .slg-access-login .slg-access-login-emblem {
+    width: 56px !important;
+    height: 56px !important;
+    margin: 0 auto 15px !important;
+    background: linear-gradient(135deg, #07325a, #075c91) !important;
+    border: 1px solid rgba(2, 120, 163, .26) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 18px rgba(8, 63, 101, .13) !important;
+  }
+  .slg-access-login .slg-access-login-emblem svg {
+    width: 30px;
+    height: 30px;
+    color: #fff !important;
+  }
+  .slg-access-login .slg-access-login-kicker {
+    color: #078ca1 !important;
+    font-size: 10px !important;
+    letter-spacing: 1.3px !important;
+    margin-bottom: 8px !important;
+  }
+  .slg-access-login .slg-access-login-title {
+    color: #10294b !important;
+    font-size: clamp(21px, 5.7vw, 25px) !important;
+    line-height: 1.23 !important;
+    letter-spacing: -.5px;
+  }
+  .slg-access-login .slg-access-login-subtitle {
+    color: #667b90 !important;
+    font-size: 12px !important;
+    margin: 8px 0 0 !important;
+    padding-bottom: 20px;
+  }
+  .slg-access-login .slg-access-login-form {
+    margin-top: 0 !important;
+    padding-top: 19px;
+    border-top: 2px solid #0faab9;
+  }
+  .slg-access-login .slg-access-input { min-height: 47px; }
+  .slg-access-login .slg-access-submit {
+    min-height: 49px;
+    width: 100%;
+  }
+  .slg-access-login .slg-access-login-foot { margin-top: 19px !important; }
+
+  /* Recuperación y registro mantienen su distribución móvil anterior. */
   .slg-access-register,
-  .slg-access-recover { padding: 82px 13px 45px !important; }
-  .slg-access .slg-access-back { top: 16px; left: 13px; max-width: calc(100% - 26px); }
+  .slg-access-recover { padding: 20px 13px 45px !important; }
+  .slg-access-register .slg-access-back,
+  .slg-access-recover .slg-access-back { display: none !important; }
   .slg-access-register .slg-access-card-header,
   .slg-access-recover .slg-access-card-header { padding: 27px 22px !important; }
   .slg-access-register .slg-access-form-body,

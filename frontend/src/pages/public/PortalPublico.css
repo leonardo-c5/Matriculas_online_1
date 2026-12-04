@@ -977,3 +977,370 @@
 @media(max-width:760px){.slg-v3-home .slg-container{padding-left:18px;padding-right:18px}.slg-v3-header{height:69px}.slg-v3-header-inner{gap:7px}.slg-v3-brand{min-width:0;gap:7px}.slg-v3-brand strong{font-size:13px}.slg-v3-brand small{font-size:9px}.slg-v3-shield{height:42px;width:40px;flex-basis:40px}.slg-v3-shield svg{width:37px}.slg-v3-shield b{font-size:8px}.slg-v3-signin,.slg-v3-signup{font-size:0;padding:10px}.slg-v3-signin svg,.slg-v3-signup svg{width:19px;height:19px}.slg-v3-mobile-menu summary{padding:9px}.slg-v3-hero{min-height:auto}.slg-v3-hero-building{width:100%;height:46%;top:0;bottom:auto;opacity:.55}.slg-v3-hero-building:after{background:linear-gradient(0deg,#042851 7%,#04285166)}.slg-v3-hero-sweep{display:none}.slg-v3-hero-inner{padding-top:62px;padding-bottom:30px}.slg-v3-hero-copy{width:100%;max-width:560px}.slg-v3-hero h1{font-size:clamp(34px,8vw,48px);letter-spacing:-1.3px}.slg-v3-hero-copy>p{font-size:13px}.slg-v3-benefits{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:10px;padding-bottom:10px;gap:0}.slg-v3-benefits>div{justify-content:flex-start;padding:10px 9px;font-size:11px}.slg-v3-benefits>div:nth-child(2){border-right:0}.slg-v3-illustration-note{position:static;display:block;text-align:center;background:#064879;font-size:9px;padding:5px 8px}.slg-v3-process{padding:28px 0}.slg-v3-steps{grid-template-columns:1fr}.slg-v3-steps li:not(:last-child):after{display:none}.slg-v3-institution{padding:0 0 25px}.slg-v3-school-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.slg-v3-school-facts>div{border-right:0;border-bottom:1px solid #e2eaf4}.slg-v3-school-facts>div:nth-child(odd){border-right:1px solid #e2eaf4}.slg-v3-school-facts>div:last-child{grid-column:1/-1;border-bottom:0;border-right:0}.slg-v3-guidance-inner{display:block}.slg-v3-guidance-actions{margin-top:17px}.slg-v3-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.slg-v3-footer-bottom{flex-direction:column;align-items:flex-start;gap:5px}}
 @media(max-width:470px){.slg-v3-brand strong{font-size:11px}.slg-v3-brand small{font-size:8px}.slg-v3-access{gap:5px}.slg-v3-signin,.slg-v3-signup{padding:8px}.slg-v3-header-inner{gap:4px}.slg-v3-eyebrow{font-size:10px;letter-spacing:.9px}.slg-v3-hero-actions{flex-direction:column;align-items:stretch}.slg-v3-hero-actions .slg-v3-btn{white-space:normal}.slg-v3-benefits{grid-template-columns:1fr 1fr}.slg-v3-benefits>div{font-size:10px;gap:7px}.slg-v3-benefits svg{width:18px}.slg-v3-school-facts{padding:10px 0}.slg-v3-footer-grid{grid-template-columns:1fr}}
 @media print{.slg-v3-header,.slg-v3-hero,.slg-v3-guidance{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+
+/* Ajuste de distribución exclusivo para teléfonos (hasta 600 px).
+   No altera la versión de tablet/PC ni el comportamiento de los enlaces. */
+@media screen and (max-width: 600px) {
+  .slg-v3-home { width: 100%; overflow-x: clip; }
+  .slg-v3-home .slg-container { width: 100%; max-width: 100%; padding-inline: 16px; }
+  .slg-v3-header { height: auto; min-height: 66px; }
+  .slg-v3-header-inner { min-height: 66px; gap: 8px; }
+  .slg-v3-brand { flex: 1 1 auto; min-width: 0; }
+  .slg-v3-brand > span:last-child { min-width: 0; }
+  .slg-v3-brand strong { font-size: 12px; line-height: 1.2; }
+  .slg-v3-brand small { font-size: 9px; }
+  .slg-v3-access { flex: 0 0 auto; gap: 7px; }
+  .slg-v3-signin, .slg-v3-signup { min-width: 39px; min-height: 40px; padding: 9px !important; }
+  .slg-v3-mobile-menu { position: relative; }
+  .slg-v3-mobile-menu > div { z-index: 30; right: 0; }
+
+  .slg-v3-hero { min-height: 0; padding-bottom: 0; }
+  .slg-v3-hero-building { top: 0; right: 0; bottom: 0; width: 100%; height: 100%; opacity: .30; }
+  .slg-v3-hero-building img { object-position: 61% center; }
+  .slg-v3-hero-building::after {
+    background: linear-gradient(90deg, rgba(4,27,60,.82),rgba(3,46,89,.26)),linear-gradient(0deg,#062f5c 0%,transparent 60%);
+  }
+  .slg-v3-hero-inner { padding-top: 37px; padding-bottom: 31px; }
+  .slg-v3-hero-copy { width: 100%; max-width: none; }
+  .slg-v3-eyebrow { font-size: 10px; letter-spacing: 1px; }
+  .slg-v3-hero h1 { font-size: clamp(29px, 8vw, 38px); line-height: 1.12; letter-spacing: -.9px; margin: 17px 0 14px; }
+  .slg-v3-hero-copy > p { max-width: 38ch; font-size: 13px; line-height: 1.65; }
+  .slg-v3-hero-actions { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 10px; margin-top: 22px; }
+  .slg-v3-hero-actions .slg-v3-btn { width: 100%; min-height: 46px; white-space: normal; text-align: center; }
+  .slg-v3-benefits { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0; border-radius: 14px 14px 0 0; }
+  .slg-v3-benefits > div { justify-content: flex-start; gap: 8px; min-width: 0; padding: 12px 7px; font-size: 10px; line-height: 1.4; }
+  .slg-v3-benefits > div:nth-child(2) { border-right: none; }
+  .slg-v3-benefits > div:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.17); }
+  .slg-v3-benefits svg { width: 19px; height: 19px; }
+  .slg-v3-illustration-note { display: none; }
+
+  .slg-v3-process { padding: 32px 0 26px; }
+  .slg-v3-process-inner { display: grid; grid-template-columns: minmax(0,1fr); gap: 21px; }
+  .slg-v3-process-intro { display: flex; align-items: center; gap: 12px; }
+  .slg-v3-process-intro h2 { font-size: 20px; }
+  .slg-v3-process-intro p { font-size: 12px; }
+  .slg-v3-steps { display: grid; grid-template-columns: minmax(0,1fr); gap: 13px; }
+  .slg-v3-steps li { min-height: 83px; padding: 15px 16px; gap: 13px; }
+  .slg-v3-step-icon { width: 44px; height: 44px; flex-basis: 44px; }
+  .slg-v3-steps strong { font-size: 14px; }
+  .slg-v3-steps p { font-size: 12px; padding-right: 13px; }
+  .slg-v3-steps li:not(:last-child)::after { content: '⌄'; top: auto; bottom: -18px; right: 48%; font-size: 23px; }
+
+  .slg-v3-institution { padding: 5px 0 32px; }
+  .slg-v3-institution-grid { display: grid; grid-template-columns: minmax(0,1fr); }
+  .slg-v3-institution-intro { padding: 24px 22px; border-radius: 17px 17px 0 0; }
+  .slg-v3-institution-intro h2 { font-size: 21px; }
+  .slg-v3-institution-intro p { font-size: 12px; }
+  .slg-v3-school-facts { display: grid; grid-template-columns: 1fr; padding: 4px 17px; border: 1px solid #cfe4f5; border-top: 0; border-radius: 0 0 17px 17px; }
+  .slg-v3-school-facts > div,
+  .slg-v3-school-facts > div:last-child { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 3px 12px; align-items: center; text-align: left; padding: 13px 3px; border-right: 0; border-bottom: 1px solid #e5edf4; }
+  .slg-v3-school-facts > div:last-child { border-bottom: 0; }
+  .slg-v3-school-facts svg { grid-row: 1 / 4; width: 25px; height: 25px; }
+  .slg-v3-school-facts span { font-size: 11px; }
+  .slg-v3-school-facts strong { font-size: 14px; overflow-wrap: anywhere; }
+  .slg-v3-school-facts p { font-size: 11px; }
+
+  .slg-v3-guidance { padding: 27px 0; }
+  .slg-v3-guidance-inner { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
+  .slg-v3-guidance h2 { font-size: 20px; line-height: 1.25; }
+  .slg-v3-guidance-actions { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .slg-v3-guidance-actions .slg-v3-btn { width: 100%; white-space: normal; }
+  .slg-v3-footer-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 25px 18px; padding-block: 29px; }
+  .slg-v3-footer-school { grid-column: 1 / -1; }
+  .slg-v3-footer-bottom { flex-direction: column; align-items: flex-start; gap: 5px; line-height: 1.5; }
+}
+@media screen and (max-width: 360px) {
+  .slg-v3-home .slg-container { padding-inline: 12px; }
+  .slg-v3-header-inner { gap: 4px; }
+  .slg-v3-brand strong { font-size: 11px; }
+  .slg-v3-access { gap: 4px; }
+  .slg-v3-signin,.slg-v3-signup { min-width: 34px; padding: 7px !important; }
+  .slg-v3-hero h1 { font-size: 28px; }
+  .slg-v3-footer-grid { grid-template-columns: minmax(0,1fr); }
+}
+
+
+/* SLG MOBILE PRESENTATION REFINEMENT — existing portal only */
+@media screen and (max-width: 600px) {
+  /* Image-first composition like the mobile reference, keeping the same copy and links. */
+  .slg-v3-home .slg-v3-header { min-height: 65px; }
+  .slg-v3-home .slg-v3-header-inner { min-height: 65px; }
+  .slg-v3-home .slg-v3-hero {
+    background: linear-gradient(155deg,#062c58,#052048 68%,#031c38);
+  }
+  .slg-v3-home .slg-v3-hero::before {
+    z-index: 0;
+    background: linear-gradient(180deg,transparent 0%,transparent 145px,#05284f 195px,#05244a 100%);
+    pointer-events:none;
+  }
+  .slg-v3-home .slg-v3-hero-building {
+    top: 0; bottom: auto; left: 0; right: 0;
+    width: 100%; height: 215px; opacity: 1;
+    z-index: -1;
+  }
+  .slg-v3-home .slg-v3-hero-building img {
+    object-fit: cover; object-position: center 42%;
+    width: 100%; height: 100%;
+  }
+  .slg-v3-home .slg-v3-hero-building::after {
+    background: linear-gradient(180deg,rgba(3,30,62,.02) 32%,rgba(4,36,74,.37) 65%,#05284f 100%);
+  }
+  .slg-v3-home .slg-v3-hero-inner {
+    padding-top: 213px; padding-bottom: 26px;
+    z-index: 1;
+  }
+  .slg-v3-home .slg-v3-hero-copy { max-width: none; }
+  .slg-v3-home .slg-v3-hero h1 {
+    font-size: clamp(30px,8.1vw,39px);
+    line-height: 1.08;
+    letter-spacing: -.9px;
+    margin: 13px 0 14px;
+  }
+  .slg-v3-home .slg-v3-hero-copy>p { max-width: 45ch; font-size: 13px; line-height: 1.55; }
+  .slg-v3-home .slg-v3-hero-actions { margin-top: 21px; }
+  .slg-v3-home .slg-v3-hero-actions .slg-v3-btn { min-height: 48px; border-radius: 11px; }
+  .slg-v3-home .slg-v3-benefits {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    width: 100%; border-radius: 0;
+    padding: 7px 12px; background: #07345f;
+  }
+  .slg-v3-home .slg-v3-benefits>div { min-height: 54px; padding: 9px 5px; font-size: 10px; }
+  .slg-v3-home .slg-v3-process { padding: 30px 0 32px; }
+  .slg-v3-home .slg-v3-process-intro h2 { font-size: 21px; }
+  .slg-v3-home .slg-v3-steps li { box-shadow: 0 5px 16px rgba(4,61,112,.07); }
+  .slg-v3-home .slg-v3-institution-intro { padding: 24px 19px; }
+  .slg-v3-home .slg-v3-school-facts { padding: 6px 16px; }
+  .slg-v3-home .slg-v3-guidance { padding: 30px 0; }
+  .slg-v3-home .slg-v3-footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media screen and (max-width: 370px) {
+  .slg-v3-home .slg-v3-hero-building { height: 186px; }
+  .slg-v3-home .slg-v3-hero-inner { padding-top: 186px; }
+  .slg-v3-home .slg-v3-footer-grid { grid-template-columns: 1fr; }
+}
+
+/* Ajuste visual móvil — orientación y pie de página, sin cambios funcionales. */
+@media screen and (max-width: 600px) {
+  .slg-v3-home .slg-v3-guidance {
+    background: #edf5fb;
+    color: #0b2949;
+    padding: 18px 0 28px;
+  }
+  .slg-v3-home .slg-v3-guidance-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 23px 18px;
+    border: 1px solid #d8e7f2;
+    border-radius: 18px;
+    background: linear-gradient(135deg,#ffffff 0%,#f4faff 100%);
+    box-shadow: 0 8px 25px rgba(14,58,96,.08);
+  }
+  .slg-v3-home .slg-v3-guidance-inner > div:first-child span {
+    color: #087e94;
+    font-size: 10px;
+    letter-spacing: 1.1px;
+  }
+  .slg-v3-home .slg-v3-guidance h2 {
+    color: #0c294b;
+    font-size: clamp(20px,5.2vw,24px);
+    line-height: 1.25;
+    margin: 9px 0 10px;
+  }
+  .slg-v3-home .slg-v3-guidance p {
+    color: #516781;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .slg-v3-home .slg-v3-guidance-actions {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 11px;
+    margin: 0;
+    width: 100%;
+  }
+  .slg-v3-home .slg-v3-guidance-actions .slg-v3-btn {
+    width: 100%;
+    min-height: 49px;
+    border-radius: 11px;
+    justify-content: center;
+  }
+  .slg-v3-home .slg-v3-guidance-actions .slg-v3-btn-outline {
+    background: #ffffff;
+    border: 1px solid #b6cfe0;
+    color: #0c3659;
+    box-shadow: none;
+  }
+  .slg-v3-home .slg-v3-guidance-actions .slg-v3-btn-outline:hover {
+    background: #edf7fc;
+  }
+  /* Móvil: ocultar el botón redundante «Ver los pasos» sin afectar el de escritorio. */
+  .slg-v3-home .slg-v3-guidance-actions .slg-v3-btn-outline {
+    display: none;
+  }
+  .slg-v3-home .slg-v3-footer {
+    background: #f8fbff;
+    border-top: 1px solid #dce8f2;
+    color: #143353;
+  }
+  .slg-v3-home .slg-v3-footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 0;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .slg-v3-home .slg-v3-footer-school {
+    grid-column: auto;
+    padding: 19px 0 21px;
+    border-bottom: 1px solid #dfebf4;
+    align-items: center;
+  }
+  /* Móvil: centrar el escudo y las siglas sin alterar el resto del footer. */
+  .slg-v3-home .slg-v3-footer-shield {
+    color: #b88632;
+    width: 35px;
+    height: 38px;
+    flex: 0 0 35px;
+    display: grid;
+    place-items: center;
+  }
+  .slg-v3-home .slg-v3-footer-shield svg {
+    display: block;
+    width: 33px;
+    height: 33px;
+  }
+  .slg-v3-home .slg-v3-footer-shield b {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -44%);
+    line-height: 1;
+    font-size: 8px;
+  }
+  .slg-v3-home .slg-v3-footer-shield b { color: #123454; }
+  .slg-v3-home .slg-v3-footer-school strong {
+    color: #102d4c;
+    font-size: 15px;
+  }
+  .slg-v3-home .slg-v3-footer-school p { color: #617890; font-size: 12px; }
+  .slg-v3-home .slg-v3-footer-details,
+  .slg-v3-home .slg-v3-footer-links {
+    color: #4f6680;
+    gap: 0;
+    padding: 18px 0;
+    border-bottom: 1px solid #dfebf4;
+    width: 100%;
+    font-size: 12px;
+  }
+  .slg-v3-home .slg-v3-footer-details strong,
+  .slg-v3-home .slg-v3-footer-links strong {
+    color: #123452;
+    font-size: 13px;
+    margin: 0 0 10px;
+  }
+  .slg-v3-home .slg-v3-footer-details span {
+    padding: 5px 0;
+    line-height: 1.5;
+  }
+  .slg-v3-home .slg-v3-footer-details svg { color: #049cae; }
+  .slg-v3-home .slg-v3-footer-links a {
+    display: flex;
+    width: 100%;
+    padding: 10px 2px;
+    color: #274a6b;
+    font-size: 12px;
+    border-bottom: 1px solid #ecf1f5;
+  }
+  .slg-v3-home .slg-v3-footer-links a:last-child { border-bottom: 0; }
+  .slg-v3-home .slg-v3-footer-links a:hover { color: #048ba2; }
+  .slg-v3-home .slg-v3-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-top: 15px;
+    padding-bottom: 20px;
+    color: #70839a;
+    border-top: 0;
+    font-size: 10px;
+  }
+}
+
+/* Landing móvil: equilibrio entre azul institucional y celeste de la referencia.
+   Alcance: solo portada y beneficios, sin alterar otras pantallas ni funciones. */
+@media screen and (max-width: 600px) {
+  .slg-v3-home .slg-v3-hero {
+    background: linear-gradient(155deg, #cfeafa 0%, #dff2fc 61%, #d6ecf9 100%);
+    color: #092d52;
+  }
+  .slg-v3-home .slg-v3-hero::before {
+    z-index: 0;
+    background: linear-gradient(180deg,
+      transparent 0px,
+      transparent 145px,
+      rgba(207,234,250,.45) 192px,
+      #d5eefb 224px,
+      #dff2fc 100%);
+  }
+  .slg-v3-home .slg-v3-hero-building::after {
+    background: linear-gradient(180deg,
+      transparent 45%,
+      rgba(15,96,148,.10) 76%,
+      rgba(205,233,248,.55) 100%);
+  }
+  .slg-v3-home .slg-v3-eyebrow {
+    color: #075b85;
+  }
+  .slg-v3-home .slg-v3-eyebrow::before {
+    background: #05c7d2;
+  }
+  .slg-v3-home .slg-v3-hero h1 {
+    color: #09294d;
+  }
+  .slg-v3-home .slg-v3-hero h1 span {
+    color: #008eaa;
+  }
+  .slg-v3-home .slg-v3-hero-copy > p {
+    color: #294963;
+  }
+  .slg-v3-home .slg-v3-hero-actions .slg-v3-btn-outline {
+    background: rgba(255,255,255,.66);
+    color: #0b355b !important;
+    border-color: #1e648b;
+  }
+  .slg-v3-home .slg-v3-hero-actions .slg-v3-btn-outline:hover {
+    background: #fff;
+  }
+  .slg-v3-home .slg-v3-benefits {
+    width: calc(100% - 28px);
+    margin: 0 auto 16px;
+    padding: 0;
+    gap: 10px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .slg-v3-home .slg-v3-benefits > div {
+    min-width: 0;
+    min-height: 75px;
+    padding: 13px 10px;
+    border: 1px solid #c7dfed !important;
+    border-radius: 12px;
+    background: rgba(255,255,255,.91);
+    color: #0d3155;
+    box-shadow: 0 5px 16px rgba(7,68,111,.07);
+    font-weight: 720;
+  }
+  .slg-v3-home .slg-v3-benefits svg {
+    flex-shrink: 0;
+    color: #057aa8;
+  }
+  .slg-v3-home .slg-v3-illustration-note {
+    color: #536f83;
+    background: #d6ecf9;
+    text-shadow: none;
+  }
+}

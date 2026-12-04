@@ -554,3 +554,134 @@
   .slga-panel .slga-footer-inner { align-items: flex-start; flex-direction: column; gap: 15px; padding-top: 24px; padding-bottom: 21px; }
   .slga-panel .slga-footer-bottom { flex-direction: column; }
 }
+
+
+/* Distribución móvil del panel del apoderado; sin cambios funcionales. */
+@media screen and (max-width: 600px) {
+  .slga-panel { width: 100%; overflow-x: clip; }
+  .slga-panel .slga-header { display: flex; flex-wrap: nowrap !important; align-items: center; gap: 10px !important; min-height: 68px; padding: 13px 15px !important; }
+  .slga-panel .slga-brand { min-width: 0; flex: 1 1 auto; gap: 9px !important; }
+  .slga-panel .slga-brand-icon { flex: 0 0 40px; width: 40px !important; height: 40px !important; }
+  .slga-panel .slga-brand > div:last-child { min-width: 0; }
+  .slga-panel .slga-brand > div:last-child > div:first-child { font-size: 12px !important; line-height: 1.25; }
+  .slga-panel .slga-brand > div:last-child > div:nth-child(2) { font-size: 9px !important; line-height: 1.4; }
+  .slga-panel .slga-logout { flex: 0 0 auto; padding: 10px !important; min-width: 41px; min-height: 41px; font-size: 0 !important; gap: 0 !important; justify-content: center; }
+  .slga-panel .slga-logout svg { width: 19px; height: 19px; }
+
+  .slga-panel .slga-main { width: 100%; padding: 16px 13px 38px !important; }
+  .slga-panel .slga-hero { min-height: 0; padding: 24px 20px 26px !important; margin-bottom: 16px !important; border-radius: 17px; }
+  .slga-panel .slga-hero::before { right: -70%; }
+  .slga-panel .slga-overline { font-size: 10px !important; letter-spacing: 1.1px !important; }
+  .slga-panel .slga-hero-title { font-size: clamp(24px, 7vw, 30px) !important; line-height: 1.16; letter-spacing: -.6px; overflow-wrap: anywhere; }
+  .slga-panel .slga-hero-description { font-size: 12px; line-height: 1.55; }
+
+  .slga-panel .slga-stats { display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 8px !important; margin-bottom: 18px !important; }
+  .slga-panel .slga-stats .slga-stat-card { display: flex !important; flex-direction: column; align-items: flex-start !important; justify-content: center; gap: 9px !important; min-width: 0; min-height: 108px; padding: 13px 10px !important; border-radius: 13px !important; }
+  .slga-panel .slga-stat-icon { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 9px; }
+  .slga-panel .slga-stat-icon svg { width: 19px; height: 19px; }
+  .slga-panel .slga-stat-value { font-size: 22px !important; margin-bottom: 3px; }
+  .slga-panel .slga-stat-label { font-size: 10px !important; line-height: 1.25; overflow-wrap: normal; }
+
+  .slga-panel .slga-tabs { display: flex !important; flex-wrap: nowrap !important; gap: 8px !important; overflow-x: auto; width: 100%; padding: 3px 1px 10px; margin-bottom: 12px !important; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  .slga-panel .slga-tab { flex: 0 0 auto; width: auto !important; min-height: 43px; justify-content: center; padding: 10px 13px !important; white-space: nowrap; font-size: 12px; }
+  .slga-panel .slga-tab svg { flex: 0 0 auto; width: 17px; height: 17px; }
+  .slga-panel .slga-surface { min-width: 0; padding: 19px 14px !important; border-radius: 15px !important; }
+  .slga-panel .slga-surface h2 { font-size: 21px; overflow-wrap: anywhere; }
+  .slga-panel .slga-requests-section > div:first-child,
+  .slga-panel .slga-documents-section > div:first-child { flex-wrap: wrap; gap: 12px; }
+  .slga-panel .slga-refresh { min-height: 42px; }
+  .slga-panel .slga-request { padding: 14px !important; }
+  .slga-panel .slga-request-meta { padding: 7px 9px !important; font-size: 11px !important; }
+  .slga-panel .slga-request strong { overflow-wrap: anywhere; }
+  .slga-panel .slga-upload-form,
+  .slga-panel .slga-documents-list { min-width: 0; padding: 14px !important; }
+  .slga-panel .slga-document-item { min-width: 0; overflow-wrap: anywhere; }
+  .slga-panel .slga-footer-inner { padding-inline: 18px; }
+  .slga-panel .slga-footer-bottom { padding-inline: 18px; }
+
+  /* Formulario de nueva matrícula que está incrustado en el panel. */
+  .slga-panel .slg-formulario-interno .slg-container { width: 100%; max-width: 100%; padding-inline: 0; }
+  .slga-panel .slg-formulario-interno .slg-content-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .slga-panel .slg-formulario-interno .slg-aside { margin-top: 0; }
+  .slga-panel .slg-formulario-interno .slg-fields-grid,
+  .slga-panel .slg-formulario-interno .slg-review-grid { grid-template-columns: minmax(0,1fr); }
+  .slga-panel .slg-formulario-interno .slg-type-cards { grid-template-columns: minmax(0,1fr); gap: 9px; }
+  .slga-panel .slg-formulario-interno .slg-form-top { padding: 20px 16px !important; flex-wrap: wrap; }
+  .slga-panel .slg-formulario-interno .slg-form-body { padding: 21px 16px !important; }
+  .slga-panel .slg-formulario-interno .slg-type-card { min-height: 74px; }
+  .slga-panel .slg-formulario-interno .slg-form-actions { flex-wrap: wrap; }
+  .slga-panel .slg-formulario-interno .slg-form-actions button { min-height: 44px; }
+}
+@media screen and (max-width: 360px) {
+  .slga-panel .slga-main { padding-inline: 9px !important; }
+  .slga-panel .slga-stats { gap: 5px !important; }
+  .slga-panel .slga-stats .slga-stat-card { padding: 11px 7px !important; }
+  .slga-panel .slga-stat-label { font-size: 9px !important; }
+}
+
+
+/* SLG MOBILE PRESENTATION REFINEMENT — existing guardian only */
+@media screen and (max-width: 600px) {
+  .slga-panel .slga-main { padding-top: 14px !important; }
+  .slga-panel .slga-hero {
+    border-radius: 17px;
+    padding: 23px 18px 26px !important;
+    background: linear-gradient(117deg,#051d3a 0%,#074779 72%,#087c9a 100%);
+  }
+  .slga-panel .slga-hero-title { font-size: clamp(23px,6.3vw,29px) !important; }
+  .slga-panel .slga-overline { letter-spacing: .9px !important; }
+  /* Keep the three real counters, with no fabricated 'students' or alerts. */
+  .slga-panel .slga-stats { gap: 7px !important; }
+  .slga-panel .slga-stats .slga-stat-card { min-height: 105px; padding: 11px 9px !important; }
+  /* Existing three working actions become touch-friendly cards, not a clipped scroller. */
+  .slga-panel .slga-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 9px !important;
+    overflow: visible;
+    padding: 0;
+    margin-bottom: 16px !important;
+  }
+  .slga-panel .slga-tabs .slga-tab {
+    width: 100% !important;
+    min-width: 0;
+    min-height: 75px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px !important;
+    text-align: center;
+    font-size: 12px !important;
+    white-space: normal;
+    padding: 13px 9px !important;
+    border-radius: 13px !important;
+    background: #fff !important;
+    border: 1px solid #d4e5f0 !important;
+    box-shadow: 0 5px 14px rgba(11,48,82,.06);
+  }
+  .slga-panel .slga-tabs .slga-tab svg { width: 23px; height: 23px; }
+  .slga-panel .slga-tabs .slga-tab[data-active='true'] {
+    background: linear-gradient(125deg,#04d8dd,#0bb6d0) !important;
+    border-color: #08b9cd !important;
+    color: #072e45 !important;
+  }
+  .slga-panel .slga-tabs .slga-tab:last-child { grid-column: 1/-1; min-height: 59px; flex-direction: row; }
+  .slga-panel .slga-surface { padding: 20px 15px !important; }
+  .slga-panel .slga-requests-section > div:first-child,
+  .slga-panel .slga-documents-section > div:first-child { align-items: flex-start; }
+  .slga-panel .slga-request { border-radius: 12px !important; }
+  /* Three actual enrollment steps stay visible in one horizontal row. */
+  .slga-panel .slg-formulario-interno .slg-aside-card { padding: 17px 13px !important; }
+  .slga-panel .slg-formulario-interno .slg-aside-heading { padding-bottom: 12px; }
+  .slga-panel .slg-formulario-interno .slg-step-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap: 5px; padding-top: 16px; }
+  .slga-panel .slg-formulario-interno .slg-step { display:flex; flex-direction:column; align-items:center; text-align:center; gap:7px; min-width:0; padding-bottom:2px; }
+  .slga-panel .slg-formulario-interno .slg-step-index { width: 32px; height:32px; }
+  .slga-panel .slg-formulario-interno .slg-step strong { font-size:10px; line-height:1.3; }
+  .slga-panel .slg-formulario-interno .slg-form-card { border-radius:15px; }
+  .slga-panel .slg-formulario-interno .slg-form-top { display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:22px 17px !important; }
+  .slga-panel .slg-formulario-interno .slg-form-top h2 { font-size:21px; }
+  .slga-panel .slg-formulario-interno .slg-form-body { padding:22px 16px !important; }
+  .slga-panel .slg-formulario-interno .slg-fields-grid { gap:15px; }
+  .slga-panel .slg-formulario-interno .slg-type-cards { gap:10px; }
+  .slga-panel .slg-formulario-interno .slg-type-card { min-height:69px; }
+  .slga-panel .slg-formulario-interno .slg-form-actions { gap:11px; }
+}
