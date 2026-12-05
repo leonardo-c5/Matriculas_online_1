@@ -360,8 +360,8 @@
 }
 
 /* ============================================================
-   LOGIN · DISEÑO CENTRADO PARA PC (>= 1024px)
-   Únicamente presentación. No altera móviles, registro ni recuperación.
+   LOGIN · PC (>= 1024px) · BALANCE INSTITUCIONAL
+   Fondo celeste/azul y cabecera navy; móvil y otras vistas intactos.
    ============================================================ */
 @media (min-width: 1024px) {
   .slg-access-login {
@@ -372,85 +372,89 @@
     justify-content: center !important;
     padding: 38px 26px !important;
     background:
-      radial-gradient(ellipse 46% 54% at -12% -14%, rgba(8, 53, 94, .98) 0%, rgba(12, 79, 119, .90) 39%, transparent 74%),
-      radial-gradient(ellipse 30% 37% at 106% 105%, rgba(4, 42, 81, .94) 0%, rgba(0, 190, 205, .58) 51%, transparent 82%),
-      linear-gradient(127deg, #eef5fc 0%, #f9fbfe 46%, #e8f2fa 100%) !important;
+      radial-gradient(ellipse 39% 51% at -9% -8%, rgba(6, 46, 82, .95), transparent 78%),
+      radial-gradient(ellipse 33% 43% at 108% 105%, rgba(6, 65, 107, .83), rgba(8, 185, 204, .34) 57%, transparent 83%),
+      linear-gradient(120deg, #bddaea 0%, #e3f1fa 42%, #b7d9eb 100%) !important;
   }
 
-  /* Fachada institucional tenue y curvaturas de fondo. */
+  /* Fachada de fondo visible, sin competir con el formulario. */
   .slg-access-login::before {
     background-image:
-      linear-gradient(90deg, rgba(245, 250, 254, .94), rgba(245, 250, 254, .64)),
+      linear-gradient(90deg, rgba(202, 227, 242, .46), rgba(205, 233, 246, .30)),
       url('/colegio-ilustrativo-slg.webp');
     background-repeat: no-repeat;
-    background-position: right bottom, right -80px center;
-    background-size: cover, auto 73%;
-    opacity: .21;
-    -webkit-mask-image: linear-gradient(90deg, transparent 28%, #000 93%);
-    mask-image: linear-gradient(90deg, transparent 28%, #000 93%);
+    background-position: center, right -75px center;
+    background-size: cover, auto 80%;
+    opacity: .32;
+    -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 96%);
+    mask-image: linear-gradient(90deg, transparent 22%, #000 96%);
     z-index: 0;
   }
 
   .slg-access-login .slg-access-login-card {
     width: min(100%, 580px) !important;
     max-width: 580px !important;
-    padding: 47px 48px 34px !important;
-    background: rgba(255, 255, 255, .985) !important;
-    border: 1px solid rgba(210, 227, 240, .94) !important;
-    border-radius: 27px !important;
-    box-shadow: 0 22px 58px rgba(13, 45, 79, .16), 0 4px 13px rgba(13, 45, 79, .035) !important;
+    padding: 40px 46px 31px !important;
+    background: #fafdff !important;
+    border: 1px solid rgba(186, 214, 233, .85) !important;
+    border-radius: 25px !important;
+    box-shadow: 0 26px 65px rgba(7, 35, 67, .25), 0 5px 15px rgba(7, 35, 67, .07) !important;
     overflow: hidden;
   }
 
-  /* Sustituir la cabecera azul extensa por una línea institucional superior. */
+  /* Azul institucional concentrado en la cabecera, no en toda la pantalla. */
   .slg-access-login .slg-access-login-card::before {
     top: 0;
     left: 0;
     right: 0;
-    height: 6px;
-    background: linear-gradient(90deg, #07345e 0%, #0b7fa6 45%, #08d7dc 76%, #0b3c6b 100%);
+    height: 242px;
+    background:
+      radial-gradient(circle at 92% 7%, rgba(14, 198, 211, .22), transparent 43%),
+      linear-gradient(111deg, #082746 0%, #0b3a62 64%, #0d5875 100%);
   }
   .slg-access-login .slg-access-login-card::after {
-    content: none !important;
-    display: none !important;
+    content: '' !important;
+    display: block !important;
+    top: 239px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #05c8d5, #13dfde 70%, #56e5e8);
   }
 
   .slg-access-login .slg-access-login-emblem {
-    width: 70px !important;
-    height: 70px !important;
-    margin: 0 auto 19px !important;
-    background: linear-gradient(140deg, #0a3155, #064a75) !important;
-    border: 1px solid rgba(6, 154, 176, .46) !important;
-    border-radius: 19px !important;
-    box-shadow: 0 9px 21px rgba(13, 48, 82, .14) !important;
+    width: 66px !important;
+    height: 66px !important;
+    margin: 0 auto 15px !important;
+    background: rgba(7, 79, 113, .8) !important;
+    border: 1px solid rgba(47, 220, 228, .55) !important;
+    border-radius: 17px !important;
+    box-shadow: 0 10px 23px rgba(2, 21, 45, .21) !important;
   }
-  .slg-access-login .slg-access-login-emblem svg { color: #3de7e7 !important; }
+  .slg-access-login .slg-access-login-emblem svg { color: #42eded !important; }
   .slg-access-login .slg-access-login-kicker {
-    color: #087b94 !important;
+    color: #5cf0ec !important;
     font-size: 11px !important;
-    letter-spacing: 1.8px !important;
-    margin: 0 0 10px !important;
+    letter-spacing: 1.6px !important;
+    margin: 0 0 9px !important;
   }
   .slg-access-login .slg-access-login-title {
-    color: #0a2b4b !important;
-    font-size: clamp(27px, 2.4vw, 33px) !important;
+    color: #fff !important;
+    font-size: clamp(27px, 2.4vw, 32px) !important;
     line-height: 1.2 !important;
   }
   .slg-access-login .slg-access-login-subtitle {
-    color: #6a7f95 !important;
+    color: #c6dfed !important;
     font-size: 14px !important;
-    margin: 10px 0 32px !important;
+    margin: 9px 0 31px !important;
   }
-  .slg-access-login .slg-access-login-form { margin-top: 0 !important; }
-  .slg-access-login .slg-access-input { min-height: 52px; }
-  .slg-access-login .slg-access-forgot { color: #096d92 !important; }
-  .slg-access-login .slg-access-submit {
-    min-height: 53px;
-    border-radius: 12px !important;
-  }
+  .slg-access-login .slg-access-login-form { margin-top: 13px !important; }
+  .slg-access-login .slg-access-input { min-height: 51px; }
+  .slg-access-login .slg-access-forgot { color: #076b8f !important; }
+  .slg-access-login .slg-access-submit { min-height: 53px; border-radius: 12px !important; }
   .slg-access-login .slg-access-login-foot {
-    margin-top: 27px !important;
-    padding-top: 21px !important;
-    color: #6b8095 !important;
+    margin-top: 25px !important;
+    padding-top: 20px !important;
+    color: #688198 !important;
   }
 }
