@@ -448,7 +448,7 @@
     font-size: 14px !important;
     margin: 9px 0 31px !important;
   }
-  .slg-access-login .slg-access-login-form { margin-top: 13px !important; }
+  .slg-access-login .slg-access-login-form { margin-top: 13px !important; padding-top: 26px !important; }
   .slg-access-login .slg-access-input { min-height: 51px; }
   .slg-access-login .slg-access-forgot { color: #076b8f !important; }
   .slg-access-login .slg-access-submit { min-height: 53px; border-radius: 12px !important; }
